@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor de Partituras - ANTLR</title>
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@1.2.93/releases/vexflow-min.js"></script>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; margin: 40px; background-color: #fff; color: #000; }
+        h2 { border-bottom: 2px solid #000; padding-bottom: 5px; width: fit-content; }
+        .toolbar { margin: 20px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px; font-size: 16px; width: 350px; border: 1px solid #000; font-family: monospace; }
+        button { background-color: #000; color: #fff; border: none; padding: 10px 20px; font-size: 15px; cursor: pointer; font-family: monospace; }
+        button:hover { background-color: #333; }
+        .score-box { border: 1px dashed #999; padding: 25px; margin-top: 20px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #fff; border-radius: 4px; overflow-x: auto; }
+        .score-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #333; }
+        #outputStatus { margin-top: 15px; font-size: 13px; color: #555; text-align: center; }
+
+        @media (max-width: 768px) {
+            body { margin: 15px; }
+            input[type="text"], button { width: 100%; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Editor de partituras</h2>
+
+    <div class="toolbar">
+        <input type="text" id="cajaNotas" value="C4 D4 E4 C4 B3 A3 C4 C4">
+        <button onclick="procesarYReproducir()">Reproducir</button>
+        <button onclick="guardarArchivoBlz()">Guardar .blz</button>
+        <button onclick="window.print()">Guardar PDF</button>
+    </div>
+
+    <div class="score-box">
+        <div class="score-title">Vista Previa y Audio</div>
+        <div id="pentagrama"></div>
+        <p id="outputStatus">[ Escribe tus notas y presiona Reproducir ]</p>
+    </div>
+
+    <script>
+        const frecuencias = {
+            'C': 261.63, 'C#': 277.18, 'Db': 277.18,
+            'D': 293.66, 'D#': 311.13, 'Eb': 311.13,
+            'E': 329.63,
+            'F': 349.23, 'F#': 369.99, 'Gb': 369.99,
+            'G': 392.00, 'G#': 415.30, 'Ab': 415.30,
+            'A': 440.00, 'A#': 466.16, 'Bb': 466.16,
+            'B': 493.88
+        };
+
+        function obtenerFrecuencia(notaStr) {
+            let letra = notaStr[0].toUpperCase();
+            let alt = '';
+            let octavaIndex = 1;
+            
+            if (notaStr.length > 2 && (notaStr[1] === '#' || notaStr[1] === 'b')) {
+                alt = notaStr[1];
+                octavaIndex = 2;
+            }
+            let octava = parseInt(notaStr[octavaIndex]) || 4;
+            let baseFreq = frecuencias[letra + alt] || 440;
+            return baseFreq * Math.pow(2, octava - 4);
+        }
+
+        // Sintetizador estilo piano acústico
+        function reproducirAudio(notas) {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            let tiempoInicio = audioCtx.currentTime;
+            const duracionNota = 0.45;
+
+            notas.forEach((nota, index) => {
+                let freq = obtenerFrecuencia(nota);
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, tiempoInicio + (index * duracionNota));
+
+                let tiempoNota = tiempoInicio + (index * duracionNota);
+                gain.gain.setValueAtTime(0.001, tiempoNota);
+                gain.gain.linearRampToValueAtTime(0.6, tiempoNota + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, tiempoNota + duracionNota);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(tiempoNota);
+                osc.stop(tiempoNota + duracionNota);
+            });
+        }
+
+        // Renderizado visual con VexFlow
+        function renderizarPentagrama(notasArray) {
+            const div = document.getElementById("pentagrama");
+            div.innerHTML = "";
+
+            const renderer = new Vex.Flow.Renderer(div, Vex.Flow.Renderer.Backends.SVG);
+            renderer.resize(650, 160);
+            const context = renderer.getContext();
+
+            let compasesNotas = [];
+            for (let i = 0; i < notasArray.length; i += 4) {
+                compasesNotas.push(notasArray.slice(i, i + 4));
+            }
+
+            let startX = 10;
+            let staveWidth = 280;
+
+            compasesNotas.forEach((grupoNotas, index) => {
+                const stave = new Vex.Flow.Stave(startX, 45, staveWidth);
+                
+                if (index === 0) {
+                    stave.addClef("treble").addTimeSignature("C");
+                    context.setFont("Arial", 12, "bold");
+                    context.fillText("♩ = 120", startX + 45, 30);
+                }
+                
+                stave.setContext(context).draw();
+
+                let vexNotes = grupoNotas.map(n => {
+                    let letra = n[0].toLowerCase();
+                    let resto = n.slice(1);
+                    let alt = '';
+                    let octava = '4';
+
+                    if (resto.includes('#')) {
+                        alt = '#';
+                        octava = resto.replace('#', '');
+                    } else if (resto.includes('b')) {
+                        alt = 'b';
+                        octava = resto.replace('b', '');
+                    } else {
+                        octava = resto;
+                    }
+
+                    return new Vex.Flow.StaveNote({ 
+                        keys: [`${letra}${alt}/${octava}`], 
+                        duration: "q" 
+                    });
+                });
+
+                if (vexNotes.length > 0) {
+                    const voice = new Vex.Flow.Voice({ num_beats: vexNotes.length, beat_value: 4 });
+                    voice.addTickables(vexNotes);
+
+                    const formatter = new Vex.Flow.Formatter().joinVoices([voice]);
+                    formatter.format([voice], staveWidth - 80);
+
+                    voice.draw(context, stave);
+                }
+
+                startX += staveWidth;
+            });
+        }
+
+        async function procesarYReproducir() {
+            const notasTexto = document.getElementById("cajaNotas").value;
+            const statusBox = document.getElementById("outputStatus");
+            
+            statusBox.innerText = "Validando sintaxis con ANTLR...";
+
+            try {
+                const response = await fetch('/analizar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ notas: notasTexto })
+                });
+
+                const resultado = await response.json();
+                
+                if (resultado.status === "success") {
+                    statusBox.innerText = "¡Notas procesadas por ANTLR con éxito!: " + JSON.stringify(resultado.notas);
+                    renderizarPentagrama(resultado.notas);
+                    reproducirAudio(resultado.notas);
+                } else {
+                    statusBox.innerText = "Error de sintaxis en ANTLR: " + resultado.mensaje;
+                }
+            } catch (err) {
+                statusBox.innerText = "Error de conexión con el servidor.";
+            }
+        }
+
+        function guardarArchivoBlz() {
+            const textoNotas = document.getElementById("cajaNotas").value;
+            const blob = new Blob([textoNotas], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            
+            link.href = url;
+            link.download = "partitura.blz";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
