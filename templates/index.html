@@ -1,285 +1,1075 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bazilio Studio — Piano, Canales y Clave de Fa</title>
-  <script src="https://cdn.jsdelivr.net/npm/vexflow@1.2.93/releases/vexflow-min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bazilio — Estudio de Piano y Partituras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #1b2434;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --accent: #10b981;
-      --border: #263248;
+      --bg-studio: #141518;
+      --bg-panel: #1b1d22;
+      --bg-elevated: #23262e;
+      --bg-editor: #101216;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f2f3f5;
+      --text-muted: #9da3b0;
+      --accent-amber: #e2a857;
+      --accent-amber-hover: #ebb86e;
+      --accent-sage: #4ea885;
+      --accent-sage-hover: #5bb893;
+      --danger: #e06c75;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-      background: radial-gradient(circle at 20% 0%, #1d2b45 0%, var(--bg) 58%);
-      color: var(--text);
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #1f222a 0%, var(--bg-studio) 52%);
+      color: var(--text-main);
       min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 18px 50px; }
-    .top {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+
+    .studio-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
-    .top h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
-    .top p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
     }
-    textarea {
-      width: 100%; min-height: 150px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--card-2);
-      color: #e2e8f0; padding: 12px; font-family: 'Fira Code', monospace;
-      font-size: 14px; line-height: 1.5; resize: vertical;
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 12px rgba(226, 168, 87, 0.55);
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    .pill select {
+      background: transparent;
+      color: var(--accent-amber);
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .pill select option {
+      background: var(--bg-panel);
+      color: var(--text-main);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    textarea.code-editor {
+      width: 100%;
+      min-height: 270px;
+      resize: vertical;
+      background: var(--bg-editor);
+      color: #e8ecf2;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea.code-editor:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
     button {
-      border: none; border-radius: 10px; padding: 10px 16px;
-      font-weight: 600; font-size: 0.92rem; cursor: pointer;
-      transition: transform 0.08s ease, filter 0.15s ease;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      background: var(--bg-elevated);
     }
-    button:hover { filter: brightness(1.08); }
-    button:active { transform: scale(0.98); }
-    .btn-play { background: linear-gradient(135deg, #10b981, #059669); color: #04130c; }
-    .btn-main { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
-    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .status {
-      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
-      background: var(--card-2); color: var(--muted); font-size: 0.9rem;
+
+    button:hover {
+      border-color: var(--border-strong);
+      background: #2c303a;
     }
-    .piano-box { overflow-x: auto; padding: 8px 0; }
-    .piano {
-      position: relative; display: flex; width: 560px; height: 170px;
-      margin: 0 auto; user-select: none; background: #090c12;
-      padding: 6px 6px 0; border-radius: 12px; border: 1px solid #334155;
+
+    button:active {
+      transform: translateY(1px);
     }
-    .wkey {
-      flex: 1; background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-      border: 1px solid #1e293b; border-radius: 0 0 8px 8px;
-      display: flex; align-items: flex-end; justify-content: center;
-      padding-bottom: 10px; color: #0f172a; font-weight: 700; font-size: 0.8rem;
-      cursor: pointer; z-index: 1;
+
+    .btn-primary {
+      background: var(--accent-sage);
+      border-color: transparent;
+      color: #0e1713;
     }
-    .wkey.active { background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%); color: #fff; }
-    .bkey {
-      position: absolute; top: 6px; width: 34px; height: 104px;
-      background: linear-gradient(180deg, #334155 0%, #090d16 100%);
-      border: 1px solid #020617; border-radius: 0 0 6px 6px;
-      display: flex; align-items: flex-end; justify-content: center;
-      padding-bottom: 8px; color: #cbd5e1; font-size: 0.68rem;
-      cursor: pointer; z-index: 2;
+
+    .btn-primary:hover {
+      background: var(--accent-sage-hover);
     }
-    .bkey.active { background: linear-gradient(180deg, #34d399 0%, #059669 100%); color: #052e16; }
-    .score { background: #fff; color: #111; border-radius: 12px; padding: 14px; overflow-x: auto; min-height: 155px; }
-    pre {
-      margin: 0; background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1;
+
+    .btn-amber {
+      background: var(--accent-amber);
+      border-color: transparent;
+      color: #19140c;
+    }
+
+    .btn-amber:hover {
+      background: var(--accent-amber-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .status-bar.is-error {
+      border-color: rgba(224, 108, 117, 0.45);
+      color: #f4a5ab;
+      background: rgba(224, 108, 117, 0.08);
+    }
+
+    .status-bar.is-ok {
+      border-color: rgba(78, 168, 133, 0.4);
+      color: #9be0c4;
+    }
+
+    .piano-stage {
+      background: var(--bg-editor);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 14px 14px;
+      overflow-x: auto;
+    }
+
+    .piano-keys {
+      position: relative;
+      display: flex;
+      width: 560px;
+      min-width: 560px;
+      height: 176px;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .white-key {
+      flex: 1;
+      height: 100%;
+      background: linear-gradient(180deg, #fafbfc 0%, #eceef2 100%);
+      border: 1px solid #1a1c22;
+      border-bottom-width: 5px;
+      border-radius: 0 0 8px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      color: #23262e;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.08s ease, transform 0.06s ease;
+    }
+
+    .white-key:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #e1e5ec 100%);
+    }
+
+    .white-key.active,
+    .white-key:active {
+      background: linear-gradient(180deg, #f3d098 0%, var(--accent-amber) 100%);
+      border-bottom-width: 2px;
+      transform: translateY(2px);
+    }
+
+    .black-key {
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 108px;
+      background: linear-gradient(180deg, #323642 0%, #14161b 100%);
+      border: 1px solid #0b0c0f;
+      border-bottom-width: 4px;
+      border-radius: 0 0 6px 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 8px;
+      color: #d6dae3;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: background 0.08s ease, transform 0.06s ease;
+    }
+
+    .black-key:hover {
+      background: linear-gradient(180deg, #424857 0%, #1d2027 100%);
+    }
+
+    .black-key.active,
+    .black-key:active {
+      background: linear-gradient(180deg, var(--accent-amber) 0%, #b97d28 100%);
+      color: #141518;
+      border-bottom-width: 2px;
+      transform: translateY(2px);
+    }
+
+    .score-box {
+      background: #ffffff;
+      color: #141518;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-height: 195px;
+      overflow-x: auto;
+    }
+
+    pre.ly-code {
+      background: var(--bg-editor);
+      color: #c8d3e6;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .shortcuts-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .shortcuts-hint kbd {
+      font-family: var(--font-mono);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.74rem;
+      color: var(--text-main);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
+  <div class="studio-wrap">
+    <header class="topbar">
       <div>
-        <h1>Bazilio Studio — Canales y Clave de Fa</h1>
-        <p>Intérprete Python + Piano Interactivo + Partitura de Dos Manos</p>
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span>Bazilio Studio</span>
+        </div>
+        <p class="brand-subtitle">Canales, clave de Sol y Fa, silencios, piano interactivo y partitura</p>
       </div>
-      <div>
-        <label style="color:var(--muted);font-size:0.88rem;">Octava:</label>
-        <select id="octava" style="background:var(--card-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;">
-          <option value="3">3</option>
-          <option value="4" selected>4</option>
-          <option value="5">5</option>
-        </select>
+
+      <div class="meta-pills">
+        <span class="pill" id="canal-badge">Canal: 1</span>
+        <span class="pill" id="clave-badge">Clave: sol</span>
+        <span class="pill">
+          Octava:
+          <select id="octave-select" aria-label="Seleccionar octava">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+          </select>
+        </span>
       </div>
-    </div>
+    </header>
 
-    <div class="card">
-      <textarea id="cajaNotas">tempo 110
+    <main class="grid-main">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Editor de partitura Bazilio</h2>
+          <span class="panel-note">16 tiempos por mano</span>
+        </div>
 
+        <textarea id="code-input" class="code-editor" spellcheck="false">tempo 110
 canal 1
 clave "sol"
-E4 F4 G4 A4 G4 F4 E4 D4 C4 D4 E4 F4 G4 A4 G4 E4
+instrumento "piano"
+C4 D4 E4 F4 G4 A4 B4 C5 C5 B4 A4 G4 F4 E4 D4 C4
 
 canal 2
 clave "fa"
 instrumento "bajo"
-C3 silencio G2 silencio C3 silencio G2 silencio A2 silencio E2 silencio F2 silencio G2 silencio</textarea>
+C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio</textarea>
 
-      <div class="btns">
-        <button class="btn-play" onclick="procesarYReproducir()">▶ Reproducir y Dibujar</button>
-        <button class="btn-ghost" onclick="insertar('silencio')">+ silencio</button>
-        <button class="btn-ghost" onclick="insertar('canal 2\nclave "fa"')">+ canal 2 (Fa)</button>
-        <button class="btn-main" onclick="guardarBzl()">Descargar .bzl</button>
-        <button class="btn-ghost" onclick="window.print()">Guardar PDF</button>
-      </div>
-      <div id="status" class="status">Listo para interpretar tu pieza.</div>
-    </div>
+        <div class="toolbar">
+          <button type="button" id="btn-play" class="btn-primary">▶ Reproducir y Dibujar</button>
+          <button type="button" id="btn-stop" class="btn-ghost">■ Detener</button>
+          <button type="button" id="btn-rest">+ Silencio</button>
+          <button type="button" id="btn-ch2">+ Canal 2 (Fa)</button>
+          <button type="button" id="btn-example" class="btn-amber">Cargar 16 tiempos</button>
+          <button type="button" id="btn-download-bzl">Descargar .bzl</button>
+        </div>
 
-    <div class="card">
-      <div style="font-weight:600;margin-bottom:8px;">Piano interactivo</div>
-      <div class="piano-box">
-        <div id="piano" class="piano"></div>
-      </div>
-    </div>
+        <div id="status-bar" class="status-bar is-ok">
+          <span id="status-text">Listo para interpretar o tocar en el piano.</span>
+          <span id="tempo-text">120 BPM</span>
+        </div>
 
-    <div class="card">
-      <div style="font-weight:600;margin-bottom:8px;">Pentagrama</div>
-      <div class="score"><div id="pentagrama"></div></div>
-    </div>
+        <div class="panel" style="padding: 14px; background: var(--bg-elevated);">
+          <div class="panel-header">
+            <h3 class="panel-title">Piano interactivo</h3>
+            <span class="shortcuts-hint">Teclado: <kbd>A</kbd>–<kbd>K</kbd> blancas, <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> negras</span>
+          </div>
+          <div class="piano-stage">
+            <div id="piano-keys" class="piano-keys"></div>
+          </div>
+        </div>
+      </section>
 
-    <div class="card">
-      <div style="font-weight:600;margin-bottom:8px;">Código LilyPond (.ly)</div>
-      <pre id="lilypondOut"></pre>
-    </div>
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Pentagrama</h2>
+          <span class="panel-note" id="staff-summary">Vista de compases</span>
+        </div>
+        <div id="score-box" class="score-box">
+          <div id="vf-canvas"></div>
+        </div>
+
+        <div class="panel-header">
+          <h2 class="panel-title">Código LilyPond (.ly)</h2>
+          <button type="button" id="btn-copy-ly" class="btn-ghost" style="padding: 6px 11px; font-size: 0.8rem;">Copiar .ly</button>
+        </div>
+        <pre id="ly-output" class="ly-code">\version "2.24.0"
+\score {
+  \new PianoStaff <<
+    \new Staff = "canal1" {
+      \clef treble
+      \set Staff.midiInstrument = #"acoustic grand"
+      \absolute {
+        c'4 d'4 e'4 f'4 g'4 a'4 b'4 c''4 c''4 b'4 a'4 g'4 f'4 e'4 d'4 c'4
+      }
+    }
+    \new Staff = "canal2" {
+      \clef bass
+      \set Staff.midiInstrument = #"acoustic bass"
+      \absolute {
+        c,4 r4 g,4 r4 c,4 r4 g,4 r4 f,4 r4 g,4 r4 c,4 r4 g,4 r4
+      }
+    }
+  >>
+  \layout { }
+  \midi { \tempo 4 = 110 }
+}</pre>
+      </section>
+    </main>
   </div>
 
   <script>
-    const baseFreq = {
-      'C': 261.63, 'C#': 277.18, 'D': 293.66, 'D#': 311.13,
-      'E': 329.63, 'F': 349.23, 'F#': 369.99, 'G': 392.00,
-      'G#': 415.30, 'A': 440.00, 'A#': 466.16, 'B': 493.88
+    const NOTE_SEMITONES = {
+      "C": 0, "C#": 1, "DB": 1,
+      "D": 2, "D#": 3, "EB": 3,
+      "E": 4,
+      "F": 5, "F#": 6, "GB": 6,
+      "G": 7, "G#": 8, "AB": 8,
+      "A": 9, "A#": 10, "BB": 10,
+      "B": 11
     };
+
+    const WHITE_NOTES = [
+      { label: "C", note: "C", hotKey: "A", offset: 0 },
+      { label: "D", note: "D", hotKey: "S", offset: 1 },
+      { label: "E", note: "E", hotKey: "D", offset: 2 },
+      { label: "F", note: "F", hotKey: "F", offset: 3 },
+      { label: "G", note: "G", hotKey: "G", offset: 4 },
+      { label: "A", note: "A", hotKey: "H", offset: 5 },
+      { label: "B", note: "B", hotKey: "J", offset: 6 }
+    ];
+
+    const BLACK_NOTES = [
+      { label: "C#", note: "C#", hotKey: "W", afterWhiteIndex: 0 },
+      { label: "D#", note: "D#", hotKey: "E", afterWhiteIndex: 1 },
+      { label: "F#", note: "F#", hotKey: "T", afterWhiteIndex: 3 },
+      { label: "G#", note: "G#", hotKey: "Y", afterWhiteIndex: 4 },
+      { label: "A#", note: "A#", hotKey: "U", afterWhiteIndex: 5 }
+    ];
+
     let audioCtx = null;
-    function ctxAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    let playbackTimers = [];
+    let currentChannel = 1;
+    let currentClef = "sol";
+
+    const codeInput = document.getElementById("code-input");
+    const octaveSelect = document.getElementById("octave-select");
+    const statusBar = document.getElementById("status-bar");
+    const statusText = document.getElementById("status-text");
+    const tempoText = document.getElementById("tempo-text");
+    const canalBadge = document.getElementById("canal-badge");
+    const claveBadge = document.getElementById("clave-badge");
+    const lyOutput = document.getElementById("ly-output");
+    const staffSummary = document.getElementById("staff-summary");
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
       return audioCtx;
     }
-    function freqNota(nota) {
-      const m = nota.match(/^([A-Ga-g])([#b])?([0-8])$/);
-      if (!m) return 440;
-      const mapB = { 'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#' };
-      const k = mapB[m[1].toUpperCase() + (m[2] || '')] || (m[1].toUpperCase() + (m[2] || ''));
-      return (baseFreq[k] || 440) * Math.pow(2, parseInt(m[3], 10) - 4);
+
+    function noteToMidi(noteName, octave) {
+      const clean = noteName.trim().toUpperCase();
+      if (!(clean in NOTE_SEMITONES)) return null;
+      return (Number(octave) + 1) * 12 + NOTE_SEMITONES[clean];
     }
-    function tocarTono(nota, dur = 0.35, delay = 0) {
-      const c = ctxAudio();
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = 'triangle';
-      const t0 = c.currentTime + delay;
-      osc.frequency.setValueAtTime(freqNota(nota), t0);
-      gain.gain.setValueAtTime(0.001, t0);
-      gain.gain.linearRampToValueAtTime(0.35, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain); gain.connect(c.destination);
-      osc.start(t0); osc.stop(t0 + dur);
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
     }
-    function insertar(txt) {
-      const el = document.getElementById("cajaNotas");
-      el.value = el.value + (el.value.trim() ? " " : "") + txt;
+
+    function playTone(midi, durationSec = 0.42, startTimeOffset = 0, channelNum = 1) {
+      const ctx = ensureAudioContext();
+      if (!ctx || midi == null) return;
+
+      const startAt = ctx.currentTime + Math.max(0, startTimeOffset);
+      const osc = ctx.createOscillator();
+      const subOsc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      const isBass = channelNum >= 2;
+      osc.type = isBass ? "triangle" : "sine";
+      subOsc.type = "triangle";
+
+      const freq = midiToFreq(midi);
+      osc.frequency.setValueAtTime(freq, startAt);
+      subOsc.frequency.setValueAtTime(freq, startAt);
+
+      const peakGain = isBass ? 0.22 : 0.18;
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(peakGain, startAt + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startAt);
+      subOsc.start(startAt);
+      osc.stop(startAt + durationSec + 0.03);
+      subOsc.stop(startAt + durationSec + 0.03);
     }
-    function resaltar(nota) {
-      const m = nota.match(/^([A-Ga-g])([#b])?([0-8])$/);
-      if (!m) return;
-      const k = m[1].toUpperCase() + (m[2] || '');
-      const el = document.querySelector(`[data-k="${k}"]`);
-      if (el) {
-        el.classList.add("active");
-        setTimeout(() => el.classList.remove("active"), 240);
-      }
+
+    function highlightKey(noteFull, durationMs = 320) {
+      const el = document.querySelector(`[data-note="${noteFull}"]`);
+      if (!el) return;
+      el.classList.add("active");
+      setTimeout(() => el.classList.remove("active"), durationMs);
     }
+
+    function appendToEditor(snippet) {
+      const val = codeInput.value;
+      const needsNewline = val.length > 0 && !val.endsWith("\n") && !val.endsWith(" ");
+      codeInput.value = val + (needsNewline ? "\n" : "") + snippet;
+      codeInput.focus();
+      parseAndPreview(false);
+    }
+
     function montarPiano() {
-      const p = document.getElementById("piano");
-      p.innerHTML = "";
-      ['C','D','E','F','G','A','B'].forEach(b => {
-        const d = document.createElement("div");
-        d.className = "wkey"; d.dataset.k = b; d.innerText = b;
-        d.onclick = () => {
-          const n = `${b}${document.getElementById("octava").value}`;
-          tocarTono(n); insertar(n);
-          d.classList.add("active"); setTimeout(() => d.classList.remove("active"), 180);
-        };
-        p.appendChild(d);
+      const container = document.getElementById("piano-keys");
+      container.innerHTML = "";
+
+      const whiteWidth = 560 / WHITE_NOTES.length;
+
+      WHITE_NOTES.forEach((w, idx) => {
+        const key = document.createElement("div");
+        key.className = "white-key";
+        const oct = Number(octaveSelect.value);
+        const fullNote = `${w.note}${oct}`;
+        key.dataset.note = fullNote;
+        key.innerHTML = `<span>${w.label}${oct}</span>`;
+
+        key.addEventListener("mousedown", () => {
+          const currentOct = Number(octaveSelect.value);
+          const noteId = `${w.note}${currentOct}`;
+          key.dataset.note = noteId;
+          const midi = noteToMidi(w.note, currentOct);
+          playTone(midi, 0.45, 0, currentChannel);
+          highlightKey(noteId, 260);
+          appendToEditor(`${noteId} `);
+        });
+
+        container.appendChild(key);
       });
-      [{k:'C#',l:56},{k:'D#',l:136},{k:'F#',l:296},{k:'G#',l:376},{k:'A#',l:456}].forEach(bk => {
-        const d = document.createElement("div");
-        d.className = "bkey"; d.dataset.k = bk.k; d.style.left = bk.l + "px"; d.innerText = bk.k;
-        d.onclick = (e) => {
+
+      BLACK_NOTES.forEach((b) => {
+        const key = document.createElement("div");
+        key.className = "black-key";
+        const oct = Number(octaveSelect.value);
+        const fullNote = `${b.note}${oct}`;
+        key.dataset.note = fullNote;
+        key.style.left = `${(b.afterWhiteIndex + 1) * whiteWidth - 17}px`;
+        key.innerHTML = `<span>${b.label}</span>`;
+
+        key.addEventListener("mousedown", (e) => {
           e.stopPropagation();
-          const n = `${bk.k}${document.getElementById("octava").value}`;
-          tocarTono(n); insertar(n);
-          d.classList.add("active"); setTimeout(() => d.classList.remove("active"), 180);
-        };
-        p.appendChild(d);
+          const currentOct = Number(octaveSelect.value);
+          const noteId = `${b.note}${currentOct}`;
+          key.dataset.note = noteId;
+          const midi = noteToMidi(b.note, currentOct);
+          playTone(midi, 0.45, 0, currentChannel);
+          highlightKey(noteId, 260);
+          appendToEditor(`${noteId} `);
+        });
+
+        container.appendChild(key);
       });
     }
-    function dibujar(notas) {
-      const div = document.getElementById("pentagrama");
-      div.innerHTML = "";
-      if (!notas || !notas.length) return;
-      const r = new Vex.Flow.Renderer(div, Vex.Flow.Renderer.Backends.SVG);
-      const compases = [];
-      for (let i = 0; i < notas.length; i += 4) compases.push(notas.slice(i, i + 4));
-      const w = 230;
-      r.resize(Math.max(650, compases.length * w + 30), 145);
-      const ctx = r.getContext();
-      let x = 15;
-      compases.forEach((grp, idx) => {
-        const st = new Vex.Flow.Stave(x, 30, w);
-        if (idx === 0) st.addClef("treble").addTimeSignature("C");
-        st.setContext(ctx).draw();
-        const vNotes = grp.map(n => {
-          const m = n.match(/^([A-Ga-g])([#b])?([0-8])$/);
-          return new Vex.Flow.StaveNote({
-            keys: [`${(m?m[1]:'c').toLowerCase()}${(m&&m[2])||''}/${(m&&m[3])||'4'}`],
-            duration: "q"
-          });
-        });
-        const v = new Vex.Flow.Voice({ num_beats: vNotes.length, beat_value: 4 });
-        v.addTickables(vNotes);
-        new Vex.Flow.Formatter().joinVoices([v]).format([v], w - 70);
-        v.draw(ctx, st);
-        x += w;
-      });
-    }
-    async function procesarYReproducir() {
-      const st = document.getElementById("status");
-      st.innerText = "Procesando en Python...";
-      try {
-        const resp = await fetch("/analizar", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ notas: document.getElementById("cajaNotas").value })
-        });
-        const data = await resp.json();
-        if (data.status === "success") {
-          st.innerText = `✔ ${data.eventos.length} eventos listos a ${data.tempo} BPM`;
-          document.getElementById("lilypondOut").innerText = data.lilypond || "";
-          dibujar(data.notas);
-          const beat = 60 / Math.max(20, Math.min(300, data.tempo || 120));
-          data.eventos.forEach(ev => {
-            const delay = ev.inicio * beat;
-            tocarTono(ev.nota, Math.max(0.15, ev.dur * beat * 0.9), delay);
-            setTimeout(() => resaltar(ev.nota), delay * 1000);
-          });
-        } else {
-          st.innerText = "✖ " + data.mensaje;
+
+    function parseScript(text) {
+      let tempo = 120;
+      let activeCh = 1;
+      const channels = {};
+
+      function getCh(num) {
+        if (!channels[num]) {
+          channels[num] = {
+            channel: num,
+            clef: num === 2 ? "fa" : "sol",
+            instrument: num === 2 ? "bajo" : "piano",
+            time: 0,
+            events: []
+          };
         }
-      } catch (e) {
-        st.innerText = "✖ Error de conexión con el servidor.";
+        return channels[num];
+      }
+
+      getCh(1);
+
+      const lines = text.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+        if (!line || line.startsWith("#") || line.startsWith("###")) continue;
+
+        const tempoMatch = line.match(/^tempo\s+(\d+)$/i);
+        if (tempoMatch) {
+          const t = Number(tempoMatch[1]);
+          if (t < 20 || t > 300) {
+            throw new Error(`Línea ${i + 1}: el tempo debe estar entre 20 y 300.`);
+          }
+          tempo = t;
+          continue;
+        }
+
+        const canalMatch = line.match(/^canal\s+(\d+)$/i);
+        if (canalMatch) {
+          const ch = Number(canalMatch[1]);
+          if (ch < 1 || ch > 8) {
+            throw new Error(`Línea ${i + 1}: el canal debe estar entre 1 y 8.`);
+          }
+          activeCh = ch;
+          getCh(activeCh);
+          continue;
+        }
+
+        const claveMatch = line.match(/^clave\s+"(sol|fa)"$/i);
+        if (claveMatch) {
+          getCh(activeCh).clef = claveMatch[1].toLowerCase();
+          continue;
+        }
+
+        const instMatch = line.match(/^instrumento\s+"([^"]+)"$/i);
+        if (instMatch) {
+          getCh(activeCh).instrument = instMatch[1].toLowerCase();
+          continue;
+        }
+
+        const tokens = line.split(/\s+/);
+        for (const tok of tokens) {
+          if (!tok) continue;
+          const lower = tok.toLowerCase();
+          if (lower === "silencio" || lower === "r4") {
+            const chObj = getCh(activeCh);
+            chObj.events.push({
+              type: "rest",
+              start: chObj.time,
+              dur: 1
+            });
+            chObj.time += 1;
+            continue;
+          }
+
+          const noteMatch = tok.match(/^([A-Ga-g][#b]?)(-?\d+)$/);
+          if (noteMatch) {
+            const pitch = noteMatch[1].toUpperCase();
+            const oct = Number(noteMatch[2]);
+            const midi = noteToMidi(pitch, oct);
+            if (midi === null) {
+              throw new Error(`Línea ${i + 1}: nota inválida "${tok}".`);
+            }
+            const chObj = getCh(activeCh);
+            chObj.events.push({
+              type: "note",
+              raw: `${pitch}${oct}`,
+              pitch,
+              octave: oct,
+              midi,
+              start: chObj.time,
+              dur: 1
+            });
+            chObj.time += 1;
+          }
+        }
+      }
+
+      const activeState = getCh(activeCh);
+      currentChannel = activeCh;
+      currentClef = activeState.clef;
+      canalBadge.textContent = `Canal: ${currentChannel}`;
+      claveBadge.textContent = `Clave: ${currentClef}`;
+      tempoText.textContent = `${tempo} BPM`;
+
+      return { tempo, channels };
+    }
+
+    function toLilyPondPitch(pitch, octave) {
+      const baseMap = {
+        "C": "c", "C#": "cis", "DB": "des",
+        "D": "d", "D#": "dis", "EB": "ees",
+        "E": "e",
+        "F": "f", "F#": "fis", "GB": "ges",
+        "G": "g", "G#": "gis", "AB": "aes",
+        "A": "a", "A#": "ais", "BB": "bes",
+        "B": "b"
+      };
+      const base = baseMap[pitch] || "c";
+      const diff = octave - 3;
+      if (diff > 0) return base + "'".repeat(diff) + "4";
+      if (diff < 0) return base + ",".repeat(Math.abs(diff)) + "4";
+      return base + "4";
+    }
+
+    function mapLilyInstrument(inst) {
+      if (inst.includes("bajo") || inst.includes("bass")) return "acoustic bass";
+      if (inst.includes("violin")) return "violin";
+      return "acoustic grand";
+    }
+
+    function buildLilyPond({ tempo, channels }) {
+      const keys = Object.keys(channels).map(Number).sort((a, b) => a - b);
+      const wrapperOpen = keys.length === 2 ? "\\new PianoStaff <<" : "\\new StaffGroup <<";
+      const wrapperClose = ">>";
+
+      const staves = keys.map((chNum) => {
+        const ch = channels[chNum];
+        const clefCmd = ch.clef === "fa" ? "\\clef bass" : "\\clef treble";
+        const midiInst = mapLilyInstrument(ch.instrument);
+        const sortedEvents = [...ch.events].sort((a, b) => a.start - b.start);
+
+        const parts = [];
+        let cursor = 0;
+        for (const ev of sortedEvents) {
+          if (ev.start > cursor) {
+            const gap = ev.start - cursor;
+            for (let g = 0; g < gap; g++) parts.push("r4");
+          }
+          if (ev.type === "rest") {
+            parts.push("r4");
+          } else {
+            parts.push(toLilyPondPitch(ev.pitch, ev.octave));
+          }
+          cursor = ev.start + ev.dur;
+        }
+
+        return [
+          `    \\new Staff = "canal${chNum}" {`,
+          `      ${clefCmd}`,
+          `      \\set Staff.midiInstrument = #"${midiInst}"`,
+          `      \\absolute {`,
+          `        ${parts.join(" ") || "r4"}`,
+          `      }`,
+          `    }`
+        ].join("\n");
+      });
+
+      return [
+        `\\version "2.24.0"`,
+        `\\score {`,
+        `  ${wrapperOpen}`,
+        staves.join("\n"),
+        `  ${wrapperClose}`,
+        `  \\layout { }`,
+        `  \\midi { \\tempo 4 = ${tempo} }`,
+        `}`
+      ].join("\n");
+    }
+
+    function toVexKey(pitch, octave) {
+      return `${pitch.toLowerCase()}/${octave}`;
+    }
+
+    function renderScore({ channels }) {
+      const container = document.getElementById("vf-canvas");
+      container.innerHTML = "";
+
+      const VF = window.Vex && window.Vex.Flow ? window.Vex.Flow : null;
+      if (!VF) {
+        container.textContent = "Pentagrama listo (cargando librería visual).";
+        return;
+      }
+
+      const chKeys = Object.keys(channels).map(Number).sort((a, b) => a - b);
+      const maxSteps = Math.max(4, ...chKeys.map((k) => channels[k].time || 4));
+      const width = Math.max(640, Math.min(1120, maxSteps * 46 + 110));
+      const height = chKeys.length >= 2 ? 250 : 155;
+
+      const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
+      renderer.resize(width, height);
+      const context = renderer.getContext();
+
+      const visibleChannels = chKeys.slice(0, 2);
+      staffSummary.textContent =
+        chKeys.length === 2
+          ? "PianoStaff (2 canales: Sol / Fa)"
+          : chKeys.length > 2
+          ? `StaffGroup (${chKeys.length} canales)`
+          : "1 canal activo";
+
+      visibleChannels.forEach((chNum, idx) => {
+        const ch = channels[chNum];
+        const yPos = idx === 0 ? 35 : 140;
+        const stave = new VF.Stave(24, yPos, width - 56);
+        stave.addClef(ch.clef === "fa" ? "bass" : "treble");
+        if (idx === 0) {
+          stave.addTimeSignature("4/4");
+        }
+        stave.setContext(context).draw();
+
+        const notes = [];
+        const sorted = [...ch.events].sort((a, b) => a.start - b.start);
+        let cursor = 0;
+
+        for (const ev of sorted) {
+          if (ev.start > cursor) {
+            const gap = ev.start - cursor;
+            for (let g = 0; g < gap; g++) {
+              notes.push(new VF.StaveNote({
+                clef: ch.clef === "fa" ? "bass" : "treble",
+                keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+                duration: "qr"
+              }));
+            }
+          }
+          if (ev.type === "rest") {
+            notes.push(new VF.StaveNote({
+              clef: ch.clef === "fa" ? "bass" : "treble",
+              keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+              duration: "qr"
+            }));
+          } else {
+            const vfNote = new VF.StaveNote({
+              clef: ch.clef === "fa" ? "bass" : "treble",
+              keys: [toVexKey(ev.pitch, ev.octave)],
+              duration: "q"
+            });
+            if (ev.pitch.includes("#")) {
+              vfNote.addModifier(new VF.Accidental("#"), 0);
+            } else if (ev.pitch.includes("B") && ev.pitch.length === 2) {
+              vfNote.addModifier(new VF.Accidental("b"), 0);
+            }
+            notes.push(vfNote);
+          }
+          cursor = ev.start + ev.dur;
+        }
+
+        if (notes.length === 0) {
+          notes.push(new VF.StaveNote({
+            clef: ch.clef === "fa" ? "bass" : "treble",
+            keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+            duration: "qr"
+          }));
+        }
+
+        const voice = new VF.Voice({ num_beats: Math.max(4, notes.length), beat_value: 4 }).setStrict(false);
+        voice.addTickables(notes);
+        new VF.Formatter().joinVoices([voice]).format([voice], width - 120);
+        voice.draw(context, stave);
+      });
+    }
+
+    function stopPlayback() {
+      playbackTimers.forEach((id) => clearTimeout(id));
+      playbackTimers = [];
+    }
+
+    function playComposition(parsed) {
+      stopPlayback();
+      ensureAudioContext();
+
+      const beatSec = 60 / parsed.tempo;
+      let totalEvents = 0;
+
+      Object.keys(parsed.channels).forEach((chKey) => {
+        const chNum = Number(chKey);
+        const ch = parsed.channels[chNum];
+        ch.events.forEach((ev) => {
+          if (ev.type !== "note") return;
+          totalEvents += 1;
+          const delayMs = ev.start * beatSec * 1000;
+          const durSec = Math.max(0.25, ev.dur * beatSec * 0.9);
+
+          const timerId = setTimeout(() => {
+            playTone(ev.midi, durSec, 0, chNum);
+            highlightKey(ev.raw, Math.min(450, durSec * 1000));
+          }, delayMs);
+
+          playbackTimers.push(timerId);
+        });
+      });
+
+      statusBar.className = "status-bar is-ok";
+      statusText.textContent = `Reproduciendo ${totalEvents} notas en ${Object.keys(parsed.channels).length} canal(es).`;
+    }
+
+    function parseAndPreview(shouldPlay = false) {
+      try {
+        const parsed = parseScript(codeInput.value);
+        lyOutput.textContent = buildLilyPond(parsed);
+        renderScore(parsed);
+
+        const chCount = Object.keys(parsed.channels).length;
+        const noteCount = Object.values(parsed.channels).reduce(
+          (acc, c) => acc + c.events.filter((e) => e.type === "note").length,
+          0
+        );
+
+        statusBar.className = "status-bar is-ok";
+        statusText.textContent = `${noteCount} notas listas en ${chCount} canal(es).`;
+
+        if (shouldPlay) {
+          playComposition(parsed);
+        }
+      } catch (err) {
+        statusBar.className = "status-bar is-error";
+        statusText.textContent = err.message || "Error al interpretar el código.";
       }
     }
-    function guardarBzl() {
-      const blob = new Blob([document.getElementById("cajaNotas").value], { type: "text/plain;charset=utf-8" });
-      const u = URL.createObjectURL(blob);
+
+    document.getElementById("btn-play").addEventListener("click", () => parseAndPreview(true));
+    document.getElementById("btn-stop").addEventListener("click", () => {
+      stopPlayback();
+      statusBar.className = "status-bar";
+      statusText.textContent = "Reproducción detenida.";
+    });
+
+    document.getElementById("btn-rest").addEventListener("click", () => {
+      appendToEditor("silencio ");
+    });
+
+    document.getElementById("btn-ch2").addEventListener("click", () => {
+      appendToEditor('\ncanal 2\nclave "fa"\ninstrumento "bajo"\nC2 silencio G2 silencio ');
+    });
+
+    document.getElementById("btn-example").addEventListener("click", () => {
+      codeInput.value = [
+        "tempo 110",
+        "canal 1",
+        'clave "sol"',
+        'instrumento "piano"',
+        "C4 D4 E4 F4 G4 A4 B4 C5 C5 B4 A4 G4 F4 E4 D4 C4",
+        "",
+        "canal 2",
+        'clave "fa"',
+        'instrumento "bajo"',
+        "C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio"
+      ].join("\n");
+      parseAndPreview(true);
+    });
+
+    document.getElementById("btn-download-bzl").addEventListener("click", () => {
+      const blob = new Blob([codeInput.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = u; a.download = "composicion_dos_manos.bzl";
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(u);
-    }
+      a.href = url;
+      a.download = "composicion_dos_manos.bzl";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-copy-ly").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lyOutput.textContent);
+        statusBar.className = "status-bar is-ok";
+        statusText.textContent = "Código LilyPond copiado al portapapeles.";
+      } catch (_) {
+        statusBar.className = "status-bar";
+        statusText.textContent = "Selecciona el código LilyPond para copiarlo.";
+      }
+    });
+
+    octaveSelect.addEventListener("change", () => montarPiano());
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === codeInput || document.activeElement.tagName === "SELECT") {
+        return;
+      }
+      const keyChar = e.key.toUpperCase();
+      const oct = Number(octaveSelect.value);
+
+      const whiteMatch = WHITE_NOTES.find((w) => w.hotKey === keyChar);
+      if (whiteMatch) {
+        const noteId = `${whiteMatch.note}${oct}`;
+        playTone(noteToMidi(whiteMatch.note, oct), 0.45, 0, currentChannel);
+        highlightKey(noteId, 260);
+        appendToEditor(`${noteId} `);
+        return;
+      }
+
+      const blackMatch = BLACK_NOTES.find((b) => b.hotKey === keyChar);
+      if (blackMatch) {
+        const noteId = `${blackMatch.note}${oct}`;
+        playTone(noteToMidi(blackMatch.note, oct), 0.45, 0, currentChannel);
+        highlightKey(noteId, 260);
+        appendToEditor(`${noteId} `);
+      }
+    });
+
     montarPiano();
+    parseAndPreview(false);
   </script>
 </body>
 </html>
