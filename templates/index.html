@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bazilio — Estudio de Piano y Partituras</title>
+  <title>Bazilio Studio — Piano, Canales y Partituras</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
   <style>
     :root {
-      --bg-studio: #141518;
-      --bg-panel: #1b1d22;
-      --bg-elevated: #23262e;
-      --bg-editor: #101216;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-main: #f2f3f5;
-      --text-muted: #9da3b0;
-      --accent-amber: #e2a857;
-      --accent-amber-hover: #ebb86e;
-      --accent-sage: #4ea885;
-      --accent-sage-hover: #5bb893;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 7px;
-      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --bg-main: #0d1017;
+      --bg-card: #141923;
+      --bg-card-2: #1a2130;
+      --bg-input: #0b0e14;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --violet: #7c5cff;
+      --violet-hover: #8d70ff;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius-xl: 16px;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
     * {
@@ -37,117 +39,107 @@
 
     body {
       font-family: var(--font-sans);
-      background: radial-gradient(circle at top right, #1f222a 0%, var(--bg-studio) 52%);
-      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(124, 92, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.09), transparent 38%),
+        var(--bg-main);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
     }
 
-    .studio-wrap {
-      max-width: 1260px;
+    .app-shell {
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 18px 18px 42px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .topbar {
+    .header-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 16px 20px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
     }
 
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-amber);
-      box-shadow: 0 0 12px rgba(226, 168, 87, 0.55);
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--violet), #5b3df5);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 92, 255, 0.35);
     }
 
-    .brand-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
 
-    .meta-pills {
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
+    .pill-status {
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
-      color: var(--text-main);
-      font-family: var(--font-mono);
-    }
-
-    .pill select {
-      background: transparent;
-      color: var(--accent-amber);
-      border: none;
-      font-family: inherit;
-      font-size: inherit;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-size: 0.78rem;
       font-weight: 600;
-      cursor: pointer;
-      outline: none;
     }
 
-    .pill select option {
-      background: var(--bg-panel);
-      color: var(--text-main);
-    }
-
-    .grid-main {
+    .main-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 20px;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 980px) {
-      .grid-main {
+    @media (max-width: 1020px) {
+      .main-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px;
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .panel-header {
+    .card-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -155,272 +147,472 @@
       gap: 8px;
     }
 
-    .panel-title {
+    .card-title {
       font-size: 0.98rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
 
-    .panel-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    textarea.code-editor {
-      width: 100%;
-      min-height: 255px;
-      resize: vertical;
-      background: var(--bg-editor);
-      color: #e8ecf2;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .card-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.86rem;
-      line-height: 1.65;
-      outline: none;
-      transition: border-color 0.15s ease;
     }
 
-    textarea.code-editor:focus {
-      border-color: var(--accent-amber);
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .toolbar {
+    @media (max-width: 600px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    button {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      padding: 9px 13px;
-      cursor: pointer;
-      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-main);
-      background: var(--bg-elevated);
-    }
-
-    button:hover {
-      border-color: var(--border-strong);
-      background: #2c303a;
-    }
-
-    button:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--accent-sage);
-      border-color: transparent;
-      color: #0e1713;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-sage-hover);
-    }
-
-    .btn-amber {
-      background: var(--accent-amber);
-      border-color: transparent;
-      color: #19140c;
-    }
-
-    .btn-amber:hover {
-      background: var(--accent-amber-hover);
-    }
-
-    .btn-ghost {
-      background: transparent;
-    }
-
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-      color: var(--text-muted);
     }
 
-    .status-bar.is-error {
-      border-color: rgba(224, 108, 117, 0.45);
-      color: #f4a5ab;
-      background: rgba(224, 108, 117, 0.08);
+    .mini-box label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
-    .status-bar.is-ok {
-      border-color: rgba(78, 168, 133, 0.4);
-      color: #9be0c4;
+    .inline-flex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
-    .piano-stage {
-      background: var(--bg-editor);
-      border: 1px solid var(--border-subtle);
+    select, input[type="number"] {
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 12px 12px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--violet);
+    }
+
+    .accidental-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .acc-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .acc-btn.active {
+      background: rgba(124, 92, 255, 0.22);
+      border-color: var(--violet);
+      color: #fff;
+    }
+
+    .octave-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .oct-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .oct-btn.active {
+      background: var(--cyan);
+      color: #071318;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .piano-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
       overflow-x: auto;
     }
 
-    .piano-keys {
+    .piano-board {
       position: relative;
       display: flex;
-      width: 532px;
-      min-width: 532px;
-      height: 168px;
+      width: 504px;
+      min-width: 504px;
+      height: 146px;
       margin: 0 auto;
       user-select: none;
     }
 
-    .white-key {
+    .key-white {
       flex: 1;
       height: 100%;
-      background: linear-gradient(180deg, #fafbfc 0%, #e9edf2 100%);
-      border: 1px solid #1a1c22;
-      border-bottom-width: 5px;
-      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border: 1px solid #0f172a;
+      border-bottom-width: 4px;
+      border-radius: 0 0 7px 7px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 10px;
-      color: #23262e;
-      font-size: 0.76rem;
-      font-weight: 600;
+      padding-bottom: 8px;
+      color: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.08s ease, transform 0.06s ease;
+      transition: transform 0.05s ease, background 0.08s ease;
     }
 
-    .white-key:hover {
-      background: linear-gradient(180deg, #ffffff 0%, #dfe4ec 100%);
+    .key-white:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
     }
 
-    .white-key.active,
-    .white-key:active {
-      background: linear-gradient(180deg, #f3d098 0%, var(--accent-amber) 100%);
-      border-bottom-width: 2px;
+    .key-white.playing {
+      background: linear-gradient(180deg, #a5f3fc 0%, var(--cyan) 100%);
       transform: translateY(2px);
     }
 
-    .black-key {
+    .key-black {
       position: absolute;
       top: 0;
-      width: 32px;
-      height: 102px;
-      background: linear-gradient(180deg, #323642 0%, #14161b 100%);
-      border: 1px solid #0b0c0f;
-      border-bottom-width: 4px;
+      width: 30px;
+      height: 88px;
+      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+      border: 1px solid #020617;
+      border-bottom-width: 3px;
       border-radius: 0 0 6px 6px;
       z-index: 2;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 8px;
-      color: #d6dae3;
+      padding-bottom: 6px;
+      color: #e2e8f0;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       cursor: pointer;
-      transition: background 0.08s ease, transform 0.06s ease;
+      transition: transform 0.05s ease, background 0.08s ease;
     }
 
-    .black-key:hover {
-      background: linear-gradient(180deg, #424857 0%, #1d2027 100%);
+    .key-black:hover {
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
     }
 
-    .black-key.active,
-    .black-key:active {
-      background: linear-gradient(180deg, var(--accent-amber) 0%, #b97d28 100%);
-      color: #141518;
-      border-bottom-width: 2px;
+    .key-black.playing {
+      background: linear-gradient(180deg, #c4b5fd 0%, var(--violet) 100%);
+      color: #fff;
       transform: translateY(2px);
     }
 
-    .score-box {
-      background: #ffffff;
-      color: #141518;
+    textarea#bzl-code {
+      width: 100%;
+      min-height: 225px;
+      resize: vertical;
+      background: var(--bg-input);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    textarea#bzl-code:focus {
+      border-color: var(--violet);
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
       border-radius: var(--radius-md);
-      padding: 12px;
-      min-height: 245px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.06s ease;
+    }
+
+    .btn:hover {
+      background: #242e42;
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #6343f5);
+      border-color: transparent;
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--violet-hover), #7052f7);
+    }
+
+    .btn-soft {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.28);
+      color: #67e8f9;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feedback-box {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+
+    .feedback-box.error {
+      background: rgba(244, 63, 94, 0.1);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card-2);
+      color: var(--text);
+    }
+
+    .sheet-surface {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      min-height: 280px;
       overflow-x: auto;
     }
 
-    pre.ly-code {
-      background: var(--bg-editor);
-      color: #c8d3e6;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+    pre.ly-view {
+      background: var(--bg-input);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 14px 16px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.6;
-      max-height: 250px;
+      font-size: 0.8rem;
+      line-height: 1.58;
+      min-height: 280px;
+      max-height: 360px;
       overflow: auto;
       white-space: pre;
     }
 
-    .shortcuts-hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
+    .player-bar {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .shortcuts-hint kbd {
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.1s linear;
+    }
+
+    .time-label {
       font-family: var(--font-mono);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 0.72rem;
-      color: var(--text-main);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .volume-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      accent-color: var(--violet);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="studio-wrap">
-    <header class="topbar">
-      <div>
-        <div class="brand-title">
-          <span class="brand-dot"></span>
-          <span>Bazilio Studio</span>
+  <div class="app-shell">
+    <header class="header-bar">
+      <div class="brand">
+        <div class="brand-badge">B</div>
+        <div>
+          <h1>Bazilio Studio</h1>
+          <p>Canales, clave de Sol y Fa, silencios, piano interactivo y partitura</p>
         </div>
-        <p class="brand-subtitle">Canales, clave de Sol y Fa, silencios, piano interactivo y partitura</p>
       </div>
 
-      <div class="meta-pills">
-        <span class="pill" id="canal-badge">Canal: 1</span>
-        <span class="pill" id="clave-badge">Clave: sol</span>
-        <span class="pill">
-          Octava:
-          <select id="octave-select" aria-label="Seleccionar octava">
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4" selected>4</option>
-            <option value="5">5</option>
-          </select>
-        </span>
+      <div class="header-actions">
+        <span class="pill-status" id="header-badge">2 manos · 16 tiempos</span>
+        <button type="button" class="btn btn-amber" id="btn-load-16">Cargar 16 tiempos</button>
+        <button type="button" class="btn" id="btn-export-bzl">Descargar .bzl</button>
       </div>
     </header>
 
-    <main class="grid-main">
-      <section class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Editor de partitura Bazilio</h2>
-          <span class="panel-note">16 tiempos por mano</span>
+    <main class="main-grid">
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">Estudio de Composición</span>
+          <span class="card-sub" id="active-meta">Canal 1 · Clave sol</span>
         </div>
 
-        <textarea id="code-input" class="code-editor" spellcheck="false">tempo 110
+        <div class="controls-row">
+          <div class="mini-box">
+            <label for="quick-inst">Insertar canal o instrumento</label>
+            <div class="inline-flex-row">
+              <select id="quick-inst" style="flex: 1;">
+                <option value='canal 1&#10;clave "sol"&#10;instrumento "piano"'>Canal 1 · Sol · Piano</option>
+                <option value='canal 2&#10;clave "fa"&#10;instrumento "bajo"'>Canal 2 · Fa · Bajo</option>
+                <option value='canal 3&#10;clave "sol"&#10;instrumento "violin"'>Canal 3 · Sol · Violín</option>
+              </select>
+              <button type="button" class="btn btn-soft" id="btn-insert-inst">+ Insertar</button>
+            </div>
+          </div>
+
+          <div class="mini-box">
+            <label for="quick-tempo">Tempo (20 – 300 BPM)</label>
+            <div class="inline-flex-row">
+              <input type="number" id="quick-tempo" min="20" max="300" value="110" style="width: 86px;" />
+              <button type="button" class="btn btn-soft" id="btn-insert-tempo">+ Tempo</button>
+              <button type="button" class="btn" id="btn-insert-rest">+ Silencio</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-box">
+          <div class="card-head">
+            <label style="margin: 0;">Teclado rápido</label>
+            <div class="accidental-pills">
+              <button type="button" class="acc-btn active" data-acc="natural">Natural</button>
+              <button type="button" class="acc-btn" data-acc="sharp">Sostenido (#)</button>
+              <button type="button" class="acc-btn" data-acc="flat">Bemol (b)</button>
+            </div>
+          </div>
+
+          <div class="octave-strip" id="octave-strip">
+            <button type="button" class="oct-btn" data-oct="2">02</button>
+            <button type="button" class="oct-btn" data-oct="3">03</button>
+            <button type="button" class="oct-btn active" data-oct="4">04</button>
+            <button type="button" class="oct-btn" data-oct="5">05</button>
+          </div>
+
+          <div class="piano-box">
+            <div class="piano-board" id="piano-board"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-head" style="margin-bottom: 6px;">
+            <label for="bzl-code" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">Código Bazilio (.bzl)</label>
+            <button type="button" class="btn" style="padding: 4px 10px; font-size: 0.74rem;" id="btn-copy-bzl">Copiar código</button>
+          </div>
+          <textarea id="bzl-code" spellcheck="false">tempo 110
 canal 1
 clave "sol"
 instrumento "piano"
@@ -430,52 +622,58 @@ canal 2
 clave "fa"
 instrumento "bajo"
 C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio</textarea>
-
-        <div class="toolbar">
-          <button type="button" id="btn-play" class="btn-primary">▶ Reproducir y Dibujar</button>
-          <button type="button" id="btn-stop" class="btn-ghost">■ Detener</button>
-          <button type="button" id="btn-rest">+ Silencio</button>
-          <button type="button" id="btn-ch2">+ Canal 2 (Fa)</button>
-          <button type="button" id="btn-example" class="btn-amber">Cargar 16 tiempos</button>
-          <button type="button" id="btn-download-bzl">Descargar .bzl</button>
         </div>
 
-        <div id="status-bar" class="status-bar is-ok">
-          <span id="status-text">Listo para interpretar o tocar en el piano.</span>
-          <span id="tempo-text">110 BPM</span>
-        </div>
+        <button type="button" class="btn btn-primary" id="btn-compile-play">▶ Crear música y partitura</button>
 
-        <div class="panel" style="padding: 14px; background: var(--bg-elevated);">
-          <div class="panel-header">
-            <h3 class="panel-title">Piano interactivo</h3>
-            <span class="shortcuts-hint">Teclado: <kbd>A</kbd>–<kbd>J</kbd> blancas, <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> negras</span>
-          </div>
-          <div class="piano-stage">
-            <div id="piano-keys" class="piano-keys"></div>
-          </div>
+        <div class="feedback-box" id="feedback-box">
+          Listo: 26 eventos en 2 canales (16 tiempos por mano). Pulsa "Crear música y partitura" para escuchar y ver la partitura.
         </div>
       </section>
 
-      <section class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Pentagrama</h2>
-          <span class="panel-note" id="staff-summary">Vista de compases</span>
-        </div>
-        <div id="score-box" class="score-box">
-          <div id="vf-canvas"></div>
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">Escucha y Visualiza</span>
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" data-tab="score">Partitura</button>
+            <button type="button" class="tab-btn" data-tab="ly">&lt;/&gt; LilyPond (.ly)</button>
+          </div>
         </div>
 
-        <div class="panel-header">
-          <h2 class="panel-title">Código LilyPond (.ly)</h2>
-          <button type="button" id="btn-copy-ly" class="btn-ghost" style="padding: 6px 11px; font-size: 0.8rem;">Copiar .ly</button>
+        <div id="view-score" class="sheet-surface">
+          <div id="vexflow-target"></div>
         </div>
-        <pre id="ly-output" class="ly-code"></pre>
+
+        <pre id="view-ly" class="ly-view hidden"></pre>
+
+        <div class="player-bar">
+          <div class="player-top">
+            <div class="action-row" style="gap: 6px;">
+              <button type="button" class="btn" id="btn-replay">▶ Reproducir</button>
+              <button type="button" class="btn" id="btn-stop">■ Detener</button>
+            </div>
+            <span class="card-sub" id="player-info">110 BPM · Piano + Bajo</span>
+          </div>
+
+          <div class="player-controls">
+            <span class="time-label" id="time-elapsed">0.0s</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="time-label" id="time-total">0.0s</span>
+
+            <div class="volume-group">
+              <span>Vol</span>
+              <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8" style="width: 72px;" />
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
   <script>
-    const NOTE_SEMITONES = {
+    const SEMITONE_MAP = {
       "C": 0, "C#": 1, "DB": 1,
       "D": 2, "D#": 3, "EB": 3,
       "E": 4,
@@ -485,46 +683,48 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       "B": 11
     };
 
-    const WHITE_NOTES = [
-      { label: "C", note: "C", hotKey: "A" },
-      { label: "D", note: "D", hotKey: "S" },
-      { label: "E", note: "E", hotKey: "D" },
-      { label: "F", note: "F", hotKey: "F" },
-      { label: "G", note: "G", hotKey: "G" },
-      { label: "A", note: "A", hotKey: "H" },
-      { label: "B", note: "B", hotKey: "J" }
+    const WHITE_DEFS = [
+      { letter: "C", baseMidiOffset: 0 },
+      { letter: "D", baseMidiOffset: 2 },
+      { letter: "E", baseMidiOffset: 4 },
+      { letter: "F", baseMidiOffset: 5 },
+      { letter: "G", baseMidiOffset: 7 },
+      { letter: "A", baseMidiOffset: 9 },
+      { letter: "B", baseMidiOffset: 11 }
     ];
 
-    const BLACK_NOTES = [
-      { label: "C#", note: "C#", hotKey: "W", afterWhiteIndex: 0 },
-      { label: "D#", note: "D#", hotKey: "E", afterWhiteIndex: 1 },
-      { label: "F#", note: "F#", hotKey: "T", afterWhiteIndex: 3 },
-      { label: "G#", note: "G#", hotKey: "Y", afterWhiteIndex: 4 },
-      { label: "A#", note: "A#", hotKey: "U", afterWhiteIndex: 5 }
+    const BLACK_DEFS = [
+      { sharp: "C#", flat: "DB", afterWhite: 0 },
+      { sharp: "D#", flat: "EB", afterWhite: 1 },
+      { sharp: "F#", flat: "GB", afterWhite: 3 },
+      { sharp: "G#", flat: "AB", afterWhite: 4 },
+      { sharp: "A#", flat: "BB", afterWhite: 5 }
     ];
 
+    let selectedOctave = 4;
+    let selectedAccMode = "natural";
     let audioCtx = null;
-    let activeNodes = [];
-    let playbackTimers = [];
-    let currentChannel = 1;
-    let currentClef = "sol";
+    let activeAudioNodes = [];
+    let scheduledTimers = [];
+    let progressRaf = null;
+    let playStartMs = 0;
+    let totalDurationMs = 0;
 
-    const codeInput = document.getElementById("code-input");
-    const octaveSelect = document.getElementById("octave-select");
-    const statusBar = document.getElementById("status-bar");
-    const statusText = document.getElementById("status-text");
-    const tempoText = document.getElementById("tempo-text");
-    const canalBadge = document.getElementById("canal-badge");
-    const claveBadge = document.getElementById("clave-badge");
-    const lyOutput = document.getElementById("ly-output");
-    const staffSummary = document.getElementById("staff-summary");
+    const codeEditor = document.getElementById("bzl-code");
+    const feedbackBox = document.getElementById("feedback-box");
+    const activeMeta = document.getElementById("active-meta");
+    const lyView = document.getElementById("view-ly");
+    const scoreView = document.getElementById("view-score");
+    const progressFill = document.getElementById("progress-fill");
+    const timeElapsedEl = document.getElementById("time-elapsed");
+    const timeTotalEl = document.getElementById("time-total");
+    const playerInfoEl = document.getElementById("player-info");
+    const volumeSlider = document.getElementById("volume-slider");
 
-    function ensureAudioContext() {
+    function getAudio() {
       if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (Ctor) audioCtx = new Ctor();
       }
       if (audioCtx && audioCtx.state === "suspended") {
         audioCtx.resume();
@@ -532,155 +732,156 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       return audioCtx;
     }
 
-    function noteToMidi(noteName, octave) {
-      const clean = noteName.trim().toUpperCase();
-      if (!(clean in NOTE_SEMITONES)) return null;
-      return (Number(octave) + 1) * 12 + NOTE_SEMITONES[clean];
+    function toMidi(noteStr, oct) {
+      const key = noteStr.toUpperCase();
+      if (!(key in SEMITONE_MAP)) return null;
+      return (Number(oct) + 1) * 12 + SEMITONE_MAP[key];
     }
 
-    function midiToFreq(midi) {
+    function midiToHz(midi) {
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function playTone(midi, durationSec = 0.45, startTimeOffset = 0, channelNum = 1) {
-      const ctx = ensureAudioContext();
-      if (!ctx || midi == null) return;
-
-      const now = ctx.currentTime + Math.max(0, startTimeOffset);
-      const isBass = channelNum >= 2;
-      const freq = midiToFreq(midi);
-
-      const oscMain = ctx.createOscillator();
-      const oscHarm = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const harmGain = ctx.createGain();
-      const masterGain = ctx.createGain();
-
-      if (isBass) {
-        oscMain.type = "triangle";
-        oscHarm.type = "sine";
-        oscHarm.frequency.setValueAtTime(freq * 2, now);
-        harmGain.gain.setValueAtTime(0.14, now);
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(Math.min(950, freq * 5), now);
-        filter.Q.setValueAtTime(1.2, now);
-      } else {
-        oscMain.type = "triangle";
-        oscHarm.type = "sine";
-        oscHarm.frequency.setValueAtTime(freq * 2, now);
-        harmGain.gain.setValueAtTime(0.22, now);
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(Math.min(3600, freq * 6), now);
-        filter.Q.setValueAtTime(0.8, now);
+    function stopAllAudio() {
+      scheduledTimers.forEach((t) => clearTimeout(t));
+      scheduledTimers = [];
+      if (progressRaf) {
+        cancelAnimationFrame(progressRaf);
+        progressRaf = null;
       }
-
-      oscMain.frequency.setValueAtTime(freq, now);
-
-      const peak = isBass ? 0.24 : 0.20;
-      masterGain.gain.setValueAtTime(0.0001, now);
-      masterGain.gain.linearRampToValueAtTime(peak, now + 0.015);
-      masterGain.gain.exponentialRampToValueAtTime(peak * 0.65, now + Math.min(0.14, durationSec * 0.4));
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-      oscMain.connect(filter);
-      oscHarm.connect(harmGain);
-      harmGain.connect(filter);
-      filter.connect(masterGain);
-      masterGain.connect(ctx.destination);
-
-      oscMain.start(now);
-      oscHarm.start(now);
-      oscMain.stop(now + durationSec + 0.04);
-      oscHarm.stop(now + durationSec + 0.04);
-
-      activeNodes.push(oscMain, oscHarm, masterGain);
-    }
-
-    function stopPlayback() {
-      playbackTimers.forEach((id) => clearTimeout(id));
-      playbackTimers = [];
-
-      activeNodes.forEach((node) => {
+      activeAudioNodes.forEach((n) => {
         try {
-          if (typeof node.stop === "function") node.stop();
-          if (typeof node.disconnect === "function") node.disconnect();
+          if (typeof n.stop === "function") n.stop();
+          if (typeof n.disconnect === "function") n.disconnect();
         } catch (_) {}
       });
-      activeNodes = [];
+      activeAudioNodes = [];
+      progressFill.style.width = "0%";
+      timeElapsedEl.textContent = "0.0s";
     }
 
-    function highlightKey(noteFull, durationMs = 320) {
-      const el = document.querySelector(`[data-note="${noteFull}"]`);
+    // Síntesis suave y cálida para evitar asperezas en el sonido
+    function playWarmNote(midi, durSec = 0.45, delaySec = 0, isBassChannel = false) {
+      const ctx = getAudio();
+      if (!ctx || midi == null) return;
+
+      const t0 = ctx.currentTime + Math.max(0, delaySec);
+      const hz = midiToHz(midi);
+      const volScale = Number(volumeSlider.value);
+
+      const fund = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const overGain = ctx.createGain();
+      const lpFilter = ctx.createBiquadFilter();
+      const env = ctx.createGain();
+
+      fund.type = "sine";
+      fund.frequency.setValueAtTime(hz, t0);
+
+      overtone.type = isBassChannel ? "sine" : "triangle";
+      overtone.frequency.setValueAtTime(hz * 2, t0);
+      overGain.gain.setValueAtTime(isBassChannel ? 0.08 : 0.16, t0);
+
+      lpFilter.type = "lowpass";
+      lpFilter.frequency.setValueAtTime(isBassChannel ? Math.min(520, hz * 3.2) : Math.min(2400, hz * 4.5), t0);
+      lpFilter.Q.setValueAtTime(0.7, t0);
+
+      const peak = (isBassChannel ? 0.28 : 0.22) * volScale;
+      const attack = 0.02;
+      const release = Math.min(0.14, durSec * 0.35);
+      const endT = t0 + durSec;
+
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(Math.max(0.0002, peak), t0 + attack);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * 0.55), Math.max(t0 + attack + 0.02, endT - release));
+      env.gain.exponentialRampToValueAtTime(0.0001, endT);
+
+      fund.connect(lpFilter);
+      overtone.connect(overGain);
+      overGain.connect(lpFilter);
+      lpFilter.connect(env);
+      env.connect(ctx.destination);
+
+      fund.start(t0);
+      overtone.start(t0);
+      fund.stop(endT + 0.04);
+      overtone.stop(endT + 0.04);
+
+      activeAudioNodes.push(fund, overtone, env);
+    }
+
+    function pulseKey(noteLabel, ms = 260) {
+      const el = document.querySelector(`[data-key-note="${noteLabel}"]`);
       if (!el) return;
-      el.classList.add("active");
-      setTimeout(() => el.classList.remove("active"), durationMs);
+      el.classList.add("playing");
+      setTimeout(() => el.classList.remove("playing"), ms);
     }
 
-    function appendToEditor(snippet) {
-      const val = codeInput.value;
-      const needsNewline = val.length > 0 && !val.endsWith("\n") && !val.endsWith(" ");
-      codeInput.value = val + (needsNewline ? "\n" : "") + snippet;
-      codeInput.focus();
-      parseAndPreview(false);
+    function insertText(snippet) {
+      const current = codeEditor.value;
+      const sep = current.length > 0 && !current.endsWith("\n") && !current.endsWith(" ") ? "\n" : "";
+      codeEditor.value = current + sep + snippet;
+      renderAll(false);
     }
 
-    function montarPiano() {
-      const container = document.getElementById("piano-keys");
-      container.innerHTML = "";
+    function renderPiano() {
+      const board = document.getElementById("piano-board");
+      board.innerHTML = "";
+      const wWidth = 504 / WHITE_DEFS.length;
 
-      const whiteWidth = 532 / WHITE_NOTES.length;
-      const oct = Number(octaveSelect.value);
+      WHITE_DEFS.forEach((w) => {
+        let noteName = w.letter;
+        if (selectedAccMode === "sharp" && ["C", "D", "F", "G", "A"].includes(w.letter)) {
+          noteName = `${w.letter}#`;
+        } else if (selectedAccMode === "flat" && ["D", "E", "G", "A", "B"].includes(w.letter)) {
+          noteName = `${w.letter}b`;
+        }
+        const full = `${noteName}${selectedOctave}`;
+        const keyEl = document.createElement("div");
+        keyEl.className = "key-white";
+        keyEl.dataset.keyNote = full;
+        keyEl.innerHTML = `<span>${noteName}${selectedOctave}</span>`;
 
-      WHITE_NOTES.forEach((w) => {
-        const key = document.createElement("div");
-        key.className = "white-key";
-        const fullNote = `${w.note}${oct}`;
-        key.dataset.note = fullNote;
-        key.innerHTML = `<span>${w.label}${oct}</span>`;
-
-        key.addEventListener("mousedown", () => {
-          const currentOct = Number(octaveSelect.value);
-          const noteId = `${w.note}${currentOct}`;
-          key.dataset.note = noteId;
-          playTone(noteToMidi(w.note, currentOct), 0.45, 0, currentChannel);
-          highlightKey(noteId, 260);
-          appendToEditor(`${noteId} `);
+        keyEl.addEventListener("mousedown", () => {
+          const midi = toMidi(noteName, selectedOctave);
+          playWarmNote(midi, 0.42, 0, selectedOctave <= 2);
+          pulseKey(full, 240);
+          insertText(`${full} `);
         });
 
-        container.appendChild(key);
+        board.appendChild(keyEl);
       });
 
-      BLACK_NOTES.forEach((b) => {
-        const key = document.createElement("div");
-        key.className = "black-key";
-        const fullNote = `${b.note}${oct}`;
-        key.dataset.note = fullNote;
-        key.style.left = `${(b.afterWhiteIndex + 1) * whiteWidth - 16}px`;
-        key.innerHTML = `<span>${b.label}</span>`;
+      BLACK_DEFS.forEach((b) => {
+        const noteName = selectedAccMode === "flat" ? b.flat : b.sharp;
+        const full = `${noteName}${selectedOctave}`;
+        const blackEl = document.createElement("div");
+        blackEl.className = "key-black";
+        blackEl.dataset.keyNote = full;
+        blackEl.style.left = `${(b.afterWhite + 1) * wWidth - 15}px`;
+        blackEl.innerHTML = `<span>${noteName}</span>`;
 
-        key.addEventListener("mousedown", (e) => {
+        blackEl.addEventListener("mousedown", (e) => {
           e.stopPropagation();
-          const currentOct = Number(octaveSelect.value);
-          const noteId = `${b.note}${currentOct}`;
-          key.dataset.note = noteId;
-          playTone(noteToMidi(b.note, currentOct), 0.45, 0, currentChannel);
-          highlightKey(noteId, 260);
-          appendToEditor(`${noteId} `);
+          const midi = toMidi(noteName, selectedOctave);
+          playWarmNote(midi, 0.42, 0, selectedOctave <= 2);
+          pulseKey(full, 240);
+          insertText(`${full} `);
         });
 
-        container.appendChild(key);
+        board.appendChild(blackEl);
       });
     }
 
-    function parseScript(text) {
+    function parseBazilio(src) {
       let tempo = 110;
-      let activeCh = 1;
+      let currentCh = 1;
       const channels = {};
 
-      function getCh(num) {
+      function ensureCh(num) {
         if (!channels[num]) {
           channels[num] = {
-            channel: num,
+            num,
             clef: num === 2 ? "fa" : "sol",
             instrument: num === 2 ? "bajo" : "piano",
             time: 0,
@@ -690,96 +891,81 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         return channels[num];
       }
 
-      getCh(1);
+      ensureCh(1);
 
-      const lines = text.split(/\r?\n/);
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line || line.startsWith("#") || line.startsWith("###")) continue;
+      const lines = src.split(/\r?\n/);
+      for (let idx = 0; idx < lines.length; idx++) {
+        const rawLine = lines[idx].trim();
+        if (!rawLine || rawLine.startsWith("#") || rawLine.startsWith("###")) continue;
 
-        const tempoMatch = line.match(/^tempo\s+(\d+)$/i);
-        if (tempoMatch) {
-          const t = Number(tempoMatch[1]);
-          if (t < 20 || t > 300) {
-            throw new Error(`Línea ${i + 1}: el tempo debe estar entre 20 y 300.`);
-          }
-          tempo = t;
+        const mTempo = rawLine.match(/^tempo\s+(\d+)$/i);
+        if (mTempo) {
+          const val = Number(mTempo[1]);
+          if (val < 20 || val > 300) throw new Error(`Línea ${idx + 1}: tempo fuera de rango (20–300).`);
+          tempo = val;
           continue;
         }
 
-        const canalMatch = line.match(/^canal\s+(\d+)$/i);
-        if (canalMatch) {
-          const ch = Number(canalMatch[1]);
-          if (ch < 1 || ch > 8) {
-            throw new Error(`Línea ${i + 1}: el canal debe estar entre 1 y 8.`);
-          }
-          activeCh = ch;
-          getCh(activeCh);
+        const mCanal = rawLine.match(/^canal\s+(\d+)$/i);
+        if (mCanal) {
+          const val = Number(mCanal[1]);
+          if (val < 1 || val > 8) throw new Error(`Línea ${idx + 1}: canal fuera de rango (1–8).`);
+          currentCh = val;
+          ensureCh(currentCh);
           continue;
         }
 
-        const claveMatch = line.match(/^clave\s+"(sol|fa)"$/i);
-        if (claveMatch) {
-          getCh(activeCh).clef = claveMatch[1].toLowerCase();
+        const mClave = rawLine.match(/^clave\s+"(sol|fa)"$/i);
+        if (mClave) {
+          ensureCh(currentCh).clef = mClave[1].toLowerCase();
           continue;
         }
 
-        const instMatch = line.match(/^instrumento\s+"([^"]+)"$/i);
-        if (instMatch) {
-          getCh(activeCh).instrument = instMatch[1].toLowerCase();
+        const mInst = rawLine.match(/^instrumento\s+"([^"]+)"$/i);
+        if (mInst) {
+          ensureCh(currentCh).instrument = mInst[1].toLowerCase();
           continue;
         }
 
-        const tokens = line.split(/\s+/);
+        const tokens = rawLine.split(/\s+/);
         for (const tok of tokens) {
           if (!tok) continue;
-          const lower = tok.toLowerCase();
-          if (lower === "silencio" || lower === "r4") {
-            const chObj = getCh(activeCh);
-            chObj.events.push({
-              type: "rest",
-              start: chObj.time,
-              dur: 1
-            });
-            chObj.time += 1;
+          const low = tok.toLowerCase();
+          if (low === "silencio" || low === "r4") {
+            const ch = ensureCh(currentCh);
+            ch.events.push({ kind: "rest", start: ch.time, dur: 1 });
+            ch.time += 1;
             continue;
           }
 
-          const noteMatch = tok.match(/^([A-Ga-g][#b]?)(-?\d+)$/);
-          if (noteMatch) {
-            const pitch = noteMatch[1].toUpperCase();
-            const oct = Number(noteMatch[2]);
-            const midi = noteToMidi(pitch, oct);
-            if (midi === null) {
-              throw new Error(`Línea ${i + 1}: nota inválida "${tok}".`);
-            }
-            const chObj = getCh(activeCh);
-            chObj.events.push({
-              type: "note",
-              raw: `${pitch}${oct}`,
+          const mNote = tok.match(/^([A-Ga-g][#b]?)(-?\d+)$/);
+          if (mNote) {
+            const pitch = mNote[1].toUpperCase();
+            const oct = Number(mNote[2]);
+            const midi = toMidi(pitch, oct);
+            if (midi === null) throw new Error(`Línea ${idx + 1}: nota inválida "${tok}".`);
+            const ch = ensureCh(currentCh);
+            ch.events.push({
+              kind: "note",
+              label: `${pitch}${oct}`,
               pitch,
-              octave: oct,
+              oct,
               midi,
-              start: chObj.time,
+              start: ch.time,
               dur: 1
             });
-            chObj.time += 1;
+            ch.time += 1;
           }
         }
       }
 
-      const activeState = getCh(activeCh);
-      currentChannel = activeCh;
-      currentClef = activeState.clef;
-      canalBadge.textContent = `Canal: ${currentChannel}`;
-      claveBadge.textContent = `Clave: ${currentClef}`;
-      tempoText.textContent = `${tempo} BPM`;
-
+      const activeObj = ensureCh(currentCh);
+      activeMeta.textContent = `Canal ${currentCh} · Clave ${activeObj.clef}`;
       return { tempo, channels };
     }
 
-    function toLilyPondPitch(pitch, octave) {
-      const baseMap = {
+    function lilyPitch(pitch, oct) {
+      const map = {
         "C": "c", "C#": "cis", "DB": "des",
         "D": "d", "D#": "dis", "EB": "ees",
         "E": "e",
@@ -788,51 +974,45 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         "A": "a", "A#": "ais", "BB": "bes",
         "B": "b"
       };
-      const base = baseMap[pitch] || "c";
-      const diff = octave - 3;
-      if (diff > 0) return base + "'".repeat(diff) + "4";
-      if (diff < 0) return base + ",".repeat(Math.abs(diff)) + "4";
-      return base + "4";
+      const stem = map[pitch] || "c";
+      const diff = oct - 3;
+      if (diff > 0) return stem + "'".repeat(diff) + "4";
+      if (diff < 0) return stem + ",".repeat(Math.abs(diff)) + "4";
+      return stem + "4";
     }
 
-    function mapLilyInstrument(inst) {
+    function lilyInstrument(inst) {
       if (inst.includes("bajo") || inst.includes("bass")) return "acoustic bass";
       if (inst.includes("violin")) return "violin";
       return "acoustic grand";
     }
 
-    function buildLilyPond({ tempo, channels }) {
-      const keys = Object.keys(channels).map(Number).sort((a, b) => a - b);
-      const wrapperOpen = keys.length === 2 ? "\\new PianoStaff <<" : "\\new StaffGroup <<";
-      const wrapperClose = ">>";
+    function generateLilyPond({ tempo, channels }) {
+      const nums = Object.keys(channels).map(Number).sort((a, b) => a - b);
+      const containerOpen = nums.length === 2 ? "\\new PianoStaff <<" : "\\new StaffGroup <<";
 
-      const staves = keys.map((chNum) => {
-        const ch = channels[chNum];
-        const clefCmd = ch.clef === "fa" ? "\\clef bass" : "\\clef treble";
-        const midiInst = mapLilyInstrument(ch.instrument);
-        const sortedEvents = [...ch.events].sort((a, b) => a.start - b.start);
+      const blocks = nums.map((n) => {
+        const ch = channels[n];
+        const clefLine = ch.clef === "fa" ? "\\clef bass" : "\\clef treble";
+        const instName = lilyInstrument(ch.instrument);
+        const sorted = [...ch.events].sort((a, b) => a.start - b.start);
 
-        const parts = [];
+        const seq = [];
         let cursor = 0;
-        for (const ev of sortedEvents) {
+        for (const ev of sorted) {
           if (ev.start > cursor) {
-            const gap = ev.start - cursor;
-            for (let g = 0; g < gap; g++) parts.push("r4");
+            for (let k = 0; k < ev.start - cursor; k++) seq.push("r4");
           }
-          if (ev.type === "rest") {
-            parts.push("r4");
-          } else {
-            parts.push(toLilyPondPitch(ev.pitch, ev.octave));
-          }
+          seq.push(ev.kind === "rest" ? "r4" : lilyPitch(ev.pitch, ev.oct));
           cursor = ev.start + ev.dur;
         }
 
         return [
-          `    \\new Staff = "canal${chNum}" {`,
-          `      ${clefCmd}`,
-          `      \\set Staff.midiInstrument = #"${midiInst}"`,
+          `    \\new Staff = "canal${n}" {`,
+          `      ${clefLine}`,
+          `      \\set Staff.midiInstrument = #"${instName}"`,
           `      \\absolute {`,
-          `        ${parts.join(" ") || "r4"}`,
+          `        ${seq.join(" ") || "r4"}`,
           `      }`,
           `    }`
         ].join("\n");
@@ -841,187 +1021,199 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       return [
         `\\version "2.24.0"`,
         `\\score {`,
-        `  ${wrapperOpen}`,
-        staves.join("\n"),
-        `  ${wrapperClose}`,
+        `  ${containerOpen}`,
+        blocks.join("\n"),
+        `  >>`,
         `  \\layout { }`,
         `  \\midi { \\tempo 4 = ${tempo} }`,
         `}`
       ].join("\n");
     }
 
-    // VexFlow 4 coloca C4 en la línea inferior en treble y C3 en la segunda línea en bass.
-    // Ajustamos la octava visual en bass para que notas graves como C2/G2/F2 no se caigan del pentagrama.
-    function toVexKey(pitch, octave, clefType) {
-      const cleanPitch = pitch.toLowerCase();
-      let displayOct = octave;
-      if (clefType === "bass" && octave <= 2) {
-        displayOct = octave + 1;
-      }
-      return `${cleanPitch}/${displayOct}`;
-    }
-
-    function renderScore({ channels }) {
-      const container = document.getElementById("vf-canvas");
-      container.innerHTML = "";
+    function drawVexSheet({ channels }) {
+      const target = document.getElementById("vexflow-target");
+      target.innerHTML = "";
 
       const VF = window.Vex && window.Vex.Flow ? window.Vex.Flow : null;
       if (!VF) {
-        container.textContent = "Pentagrama listo (cargando librería visual).";
+        target.textContent = "Cargando pentagrama...";
         return;
       }
 
-      const chKeys = Object.keys(channels).map(Number).sort((a, b) => a - b);
-      const maxSteps = Math.max(4, ...chKeys.map((k) => channels[k].time || 4));
-      const width = Math.max(680, Math.min(1260, maxSteps * 42 + 120));
-      const height = chKeys.length >= 2 ? 255 : 150;
+      const nums = Object.keys(channels).map(Number).sort((a, b) => a - b);
+      const maxTime = Math.max(4, ...nums.map((n) => channels[n].time || 4));
+      const width = Math.max(660, Math.min(1220, maxTime * 40 + 110));
+      const height = nums.length >= 2 ? 255 : 150;
 
-      const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
+      const renderer = new VF.Renderer(target, VF.Renderer.Backends.SVG);
       renderer.resize(width, height);
-      const context = renderer.getContext();
+      const ctx = renderer.getContext();
 
-      const visibleChannels = chKeys.slice(0, 2);
-      staffSummary.textContent =
-        chKeys.length === 2
-          ? "PianoStaff (2 canales: Sol / Fa)"
-          : chKeys.length > 2
-          ? `StaffGroup (${chKeys.length} canales)`
-          : "1 canal activo";
-
-      visibleChannels.forEach((chNum, idx) => {
+      nums.slice(0, 2).forEach((chNum, idx) => {
         const ch = channels[chNum];
         const vfClef = ch.clef === "fa" ? "bass" : "treble";
-        const yPos = idx === 0 ? 36 : 142;
+        const y = idx === 0 ? 36 : 142;
 
-        const stave = new VF.Stave(22, yPos, width - 48);
+        const stave = new VF.Stave(20, y, width - 44);
         stave.addClef(vfClef);
-        if (idx === 0) {
-          stave.addTimeSignature("4/4");
-        }
-        stave.setContext(context).draw();
+        if (idx === 0) stave.addTimeSignature("4/4");
+        stave.setContext(ctx).draw();
 
-        const notes = [];
+        const tickables = [];
         const sorted = [...ch.events].sort((a, b) => a.start - b.start);
         let cursor = 0;
 
         for (const ev of sorted) {
           if (ev.start > cursor) {
-            const gap = ev.start - cursor;
-            for (let g = 0; g < gap; g++) {
-              notes.push(new VF.StaveNote({
+            for (let g = 0; g < ev.start - cursor; g++) {
+              tickables.push(new VF.StaveNote({
                 clef: vfClef,
                 keys: [vfClef === "bass" ? "d/3" : "b/4"],
                 duration: "qr"
               }));
             }
           }
-          if (ev.type === "rest") {
-            notes.push(new VF.StaveNote({
+          if (ev.kind === "rest") {
+            tickables.push(new VF.StaveNote({
               clef: vfClef,
               keys: [vfClef === "bass" ? "d/3" : "b/4"],
               duration: "qr"
             }));
           } else {
-            const vfNote = new VF.StaveNote({
+            const letter = ev.pitch[0].toLowerCase();
+            let dispOct = ev.oct;
+            if (vfClef === "bass" && ev.oct <= 2) dispOct = ev.oct + 1;
+            const sn = new VF.StaveNote({
               clef: vfClef,
-              keys: [toVexKey(ev.pitch, ev.octave, vfClef)],
+              keys: [`${letter}/${dispOct}`],
               duration: "q"
             });
-            if (ev.pitch.includes("#")) {
-              vfNote.addModifier(new VF.Accidental("#"), 0);
-            } else if (ev.pitch.includes("B") && ev.pitch.length === 2) {
-              vfNote.addModifier(new VF.Accidental("b"), 0);
-            }
-            notes.push(vfNote);
+            if (ev.pitch.includes("#")) sn.addModifier(new VF.Accidental("#"), 0);
+            else if (ev.pitch.includes("B") && ev.pitch.length === 2) sn.addModifier(new VF.Accidental("b"), 0);
+            tickables.push(sn);
           }
           cursor = ev.start + ev.dur;
         }
 
-        if (notes.length === 0) {
-          notes.push(new VF.StaveNote({
+        if (!tickables.length) {
+          tickables.push(new VF.StaveNote({
             clef: vfClef,
             keys: [vfClef === "bass" ? "d/3" : "b/4"],
             duration: "qr"
           }));
         }
 
-        const voice = new VF.Voice({ num_beats: Math.max(4, notes.length), beat_value: 4 }).setStrict(false);
-        voice.addTickables(notes);
-        new VF.Formatter().joinVoices([voice]).format([voice], width - 115);
-        voice.draw(context, stave);
+        const voice = new VF.Voice({ num_beats: Math.max(4, tickables.length), beat_value: 4 }).setStrict(false);
+        voice.addTickables(tickables);
+        new VF.Formatter().joinVoices([voice]).format([voice], width - 110);
+        voice.draw(ctx, stave);
       });
     }
 
-    function playComposition(parsed) {
-      stopPlayback();
-      ensureAudioContext();
+    function startPlayback(parsed) {
+      stopAllAudio();
+      getAudio();
 
       const beatSec = 60 / parsed.tempo;
-      let totalEvents = 0;
+      const maxSteps = Math.max(1, ...Object.values(parsed.channels).map((c) => c.time || 0));
+      totalDurationMs = maxSteps * beatSec * 1000;
+      timeTotalEl.textContent = `${(totalDurationMs / 1000).toFixed(1)}s`;
+      playStartMs = performance.now();
 
-      Object.keys(parsed.channels).forEach((chKey) => {
-        const chNum = Number(chKey);
-        const ch = parsed.channels[chNum];
+      const chList = Object.values(parsed.channels);
+      playerInfoEl.textContent = `${parsed.tempo} BPM · ${chList.length} canal(es)`;
+
+      chList.forEach((ch) => {
+        const isBass = ch.clef === "fa" || ch.num >= 2;
         ch.events.forEach((ev) => {
-          if (ev.type !== "note") return;
-          totalEvents += 1;
+          if (ev.kind !== "note") return;
           const delayMs = ev.start * beatSec * 1000;
-          const durSec = Math.max(0.28, ev.dur * beatSec * 0.92);
-
-          const timerId = setTimeout(() => {
-            playTone(ev.midi, durSec, 0, chNum);
-            highlightKey(ev.raw, Math.min(450, durSec * 1000));
+          const durSec = Math.max(0.32, ev.dur * beatSec * 0.92);
+          const tid = setTimeout(() => {
+            playWarmNote(ev.midi, durSec, 0, isBass);
+            pulseKey(ev.label, Math.min(420, durSec * 1000));
           }, delayMs);
-
-          playbackTimers.push(timerId);
+          scheduledTimers.push(tid);
         });
       });
 
-      statusBar.className = "status-bar is-ok";
-      statusText.textContent = `Reproduciendo ${totalEvents} notas en ${Object.keys(parsed.channels).length} canal(es).`;
+      function tick() {
+        const elapsed = performance.now() - playStartMs;
+        const pct = Math.min(100, (elapsed / Math.max(1, totalDurationMs)) * 100);
+        progressFill.style.width = `${pct}%`;
+        timeElapsedEl.textContent = `${Math.min(totalDurationMs / 1000, elapsed / 1000).toFixed(1)}s`;
+        if (elapsed < totalDurationMs) {
+          progressRaf = requestAnimationFrame(tick);
+        } else {
+          progressRaf = null;
+        }
+      }
+      progressRaf = requestAnimationFrame(tick);
     }
 
-    function parseAndPreview(shouldPlay = false) {
+    function renderAll(playAfter = false) {
       try {
-        const parsed = parseScript(codeInput.value);
-        lyOutput.textContent = buildLilyPond(parsed);
-        renderScore(parsed);
+        const parsed = parseBazilio(codeEditor.value);
+        lyView.textContent = generateLilyPond(parsed);
+        drawVexSheet(parsed);
 
-        const chCount = Object.keys(parsed.channels).length;
-        const noteCount = Object.values(parsed.channels).reduce(
-          (acc, c) => acc + c.events.filter((e) => e.type === "note").length,
-          0
-        );
+        const chArr = Object.values(parsed.channels);
+        const totalNotes = chArr.reduce((sum, c) => sum + c.events.filter((e) => e.kind === "note").length, 0);
+        const maxSteps = Math.max(0, ...chArr.map((c) => c.time || 0));
 
-        statusBar.className = "status-bar is-ok";
-        statusText.textContent = `${noteCount} notas listas en ${chCount} canal(es).`;
+        feedbackBox.className = "feedback-box";
+        feedbackBox.textContent = `Compilado: ${totalNotes} notas en ${chArr.length} canal(es) · ${maxSteps} tiempos máx.`;
 
-        if (shouldPlay) {
-          playComposition(parsed);
-        }
+        if (playAfter) startPlayback(parsed);
       } catch (err) {
-        statusBar.className = "status-bar is-error";
-        statusText.textContent = err.message || "Error al interpretar el código.";
+        feedbackBox.className = "feedback-box error";
+        feedbackBox.textContent = err.message || "Error al compilar el código.";
       }
     }
 
-    document.getElementById("btn-play").addEventListener("click", () => parseAndPreview(true));
-    document.getElementById("btn-stop").addEventListener("click", () => {
-      stopPlayback();
-      statusBar.className = "status-bar";
-      statusText.textContent = "Reproducción detenida.";
+    document.querySelectorAll(".acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".acc-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAccMode = btn.dataset.acc;
+        renderPiano();
+      });
     });
 
-    document.getElementById("btn-rest").addEventListener("click", () => {
-      appendToEditor("silencio ");
+    document.querySelectorAll(".oct-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".oct-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedOctave = Number(btn.dataset.oct);
+        renderPiano();
+      });
     });
 
-    document.getElementById("btn-ch2").addEventListener("click", () => {
-      appendToEditor('\ncanal 2\nclave "fa"\ninstrumento "bajo"\nC2 silencio G2 silencio ');
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.dataset.tab;
+        scoreView.classList.toggle("hidden", mode !== "score");
+        lyView.classList.toggle("hidden", mode !== "ly");
+      });
     });
 
-    document.getElementById("btn-example").addEventListener("click", () => {
-      codeInput.value = [
+    document.getElementById("btn-insert-inst").addEventListener("click", () => {
+      insertText(document.getElementById("quick-inst").value);
+    });
+
+    document.getElementById("btn-insert-tempo").addEventListener("click", () => {
+      const bpm = Number(document.getElementById("quick-tempo").value) || 110;
+      insertText(`tempo ${bpm}`);
+    });
+
+    document.getElementById("btn-insert-rest").addEventListener("click", () => {
+      insertText("silencio ");
+    });
+
+    document.getElementById("btn-load-16").addEventListener("click", () => {
+      codeEditor.value = [
         "tempo 110",
         "canal 1",
         'clave "sol"',
@@ -1033,11 +1225,11 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         'instrumento "bajo"',
         "C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio"
       ].join("\n");
-      parseAndPreview(true);
+      renderAll(true);
     });
 
-    document.getElementById("btn-download-bzl").addEventListener("click", () => {
-      const blob = new Blob([codeInput.value], { type: "text/plain;charset=utf-8" });
+    document.getElementById("btn-export-bzl").addEventListener("click", () => {
+      const blob = new Blob([codeEditor.value], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1046,46 +1238,24 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("btn-copy-ly").addEventListener("click", async () => {
+    document.getElementById("btn-copy-bzl").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(lyOutput.textContent);
-        statusBar.className = "status-bar is-ok";
-        statusText.textContent = "Código LilyPond copiado al portapapeles.";
-      } catch (_) {
-        statusBar.className = "status-bar";
-        statusText.textContent = "Selecciona el código LilyPond para copiarlo.";
-      }
+        await navigator.clipboard.writeText(codeEditor.value);
+        feedbackBox.className = "feedback-box";
+        feedbackBox.textContent = "Código .bzl copiado al portapapeles.";
+      } catch (_) {}
     });
 
-    octaveSelect.addEventListener("change", () => montarPiano());
-
-    window.addEventListener("keydown", (e) => {
-      if (document.activeElement === codeInput || document.activeElement.tagName === "SELECT") {
-        return;
-      }
-      const keyChar = e.key.toUpperCase();
-      const oct = Number(octaveSelect.value);
-
-      const whiteMatch = WHITE_NOTES.find((w) => w.hotKey === keyChar);
-      if (whiteMatch) {
-        const noteId = `${whiteMatch.note}${oct}`;
-        playTone(noteToMidi(whiteMatch.note, oct), 0.45, 0, currentChannel);
-        highlightKey(noteId, 260);
-        appendToEditor(`${noteId} `);
-        return;
-      }
-
-      const blackMatch = BLACK_NOTES.find((b) => b.hotKey === keyChar);
-      if (blackMatch) {
-        const noteId = `${blackMatch.note}${oct}`;
-        playTone(noteToMidi(blackMatch.note, oct), 0.45, 0, currentChannel);
-        highlightKey(noteId, 260);
-        appendToEditor(`${noteId} `);
-      }
+    document.getElementById("btn-compile-play").addEventListener("click", () => renderAll(true));
+    document.getElementById("btn-replay").addEventListener("click", () => renderAll(true));
+    document.getElementById("btn-stop").addEventListener("click", () => {
+      stopAllAudio();
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "Reproducción detenida.";
     });
 
-    montarPiano();
-    parseAndPreview(false);
+    renderPiano();
+    renderAll(false);
   </script>
 </body>
 </html>
