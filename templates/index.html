@@ -28,11 +28,7 @@
       --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--sans);
@@ -63,23 +59,10 @@
       border-radius: var(--r-lg);
     }
 
-    .title-group h1 {
-      font-size: 1.08rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+    .title-group h1 { font-size: 1.08rem; font-weight: 600; }
+    .title-group span { font-size: 0.78rem; color: var(--text-dim); }
 
-    .title-group span {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .top-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .chip-info {
       font-family: var(--mono);
@@ -104,11 +87,7 @@
       align-items: start;
     }
 
-    @media (max-width: 1020px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 1020px) { .main-grid { grid-template-columns: 1fr; } }
 
     .panel {
       background: var(--bg-panel);
@@ -128,10 +107,7 @@
       gap: 8px;
     }
 
-    .panel-head h2 {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    .panel-head h2 { font-size: 0.9rem; font-weight: 600; }
 
     .controls-strip {
       display: flex;
@@ -155,10 +131,6 @@
       outline: none;
     }
 
-    select:focus, input[type="number"]:focus {
-      border-color: var(--accent);
-    }
-
     .btn {
       font-family: var(--sans);
       font-size: 0.8rem;
@@ -172,13 +144,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
-    .btn:hover {
-      background: #282d35;
-      border-color: #3d4450;
-    }
+    .btn:hover { background: #282d35; border-color: #3d4450; }
 
     .btn-primary {
       background: var(--accent);
@@ -189,10 +157,7 @@
       font-size: 0.85rem;
     }
 
-    .btn-primary:hover {
-      background: #d8983c;
-      border-color: #d8983c;
-    }
+    .btn-primary:hover { background: #d8983c; }
 
     .mini-toggle {
       padding: 4px 8px;
@@ -248,14 +213,7 @@
       cursor: pointer;
     }
 
-    .w-key:hover {
-      background: #ece7dc;
-    }
-
-    .w-key.pressed {
-      background: #e6be80;
-      transform: translateY(2px);
-    }
+    .w-key.pressed { background: #e6be80; transform: translateY(2px); }
 
     .b-key {
       position: absolute;
@@ -277,15 +235,7 @@
       cursor: pointer;
     }
 
-    .b-key:hover {
-      background: #2f3540;
-    }
-
-    .b-key.pressed {
-      background: var(--accent);
-      color: #14110c;
-      transform: translateY(2px);
-    }
+    .b-key.pressed { background: var(--accent); color: #14110c; transform: translateY(2px); }
 
     textarea#code-area {
       width: 100%;
@@ -302,10 +252,6 @@
       outline: none;
     }
 
-    textarea#code-area:focus {
-      border-color: var(--accent);
-    }
-
     .msg-box {
       padding: 9px 12px;
       border-radius: var(--r-md);
@@ -316,15 +262,8 @@
       font-family: var(--mono);
     }
 
-    .msg-box.ok {
-      border-color: rgba(61, 153, 112, 0.45);
-      color: #9be0be;
-    }
-
-    .msg-box.err {
-      border-color: rgba(209, 91, 102, 0.5);
-      color: #f3a4ab;
-    }
+    .msg-box.ok { border-color: rgba(61, 153, 112, 0.45); color: #9be0be; }
+    .msg-box.err { border-color: rgba(209, 91, 102, 0.5); color: #f3a4ab; }
 
     .score-paper {
       background: var(--paper);
@@ -336,10 +275,7 @@
       overflow: auto;
     }
 
-    .score-paper svg {
-      max-width: 100%;
-      height: auto;
-    }
+    .score-paper svg { max-width: 100%; height: auto; }
 
     pre.ly-pre {
       background: var(--bg-code);
@@ -358,19 +294,13 @@
 
     .player-strip {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
       padding: 10px 12px;
       background: var(--bg-card);
       border: 1px solid var(--line-soft);
       border-radius: var(--r-md);
-    }
-
-    .player-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
     }
 
     .prog-rail {
@@ -382,26 +312,9 @@
       overflow: hidden;
     }
 
-    .prog-val {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-    }
-
-    .mono-xs {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--text-dim);
-    }
-
-    audio#wav-player {
-      width: 100%;
-      height: 34px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .prog-val { height: 100%; width: 0%; background: var(--accent); }
+    .mono-xs { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -409,7 +322,7 @@
     <header class="topbar">
       <div class="title-group">
         <h1>Bazilio · Canales y Clave de Fa</h1>
-        <span>Timbres instrumentales · Partitura 4/4 · 16 tiempos por mano</span>
+        <span>Canales 1–8 · Clave de Sol y Fa · Silencios · 16 tiempos por mano</span>
       </div>
       <div class="top-right">
         <span class="chip-info valid" id="beats-check">Canal 1: 16t · Canal 2: 16t</span>
@@ -442,7 +355,7 @@
         </div>
 
         <div class="panel-head">
-          <span class="mono-xs" id="score-mode-label">Piano interactivo</span>
+          <span class="mono-xs">Piano interactivo</span>
           <div style="display: flex; gap: 4px; flex-wrap: wrap;">
             <button type="button" class="mini-toggle" data-oct="2">Oct 2</button>
             <button type="button" class="mini-toggle" data-oct="3">Oct 3</button>
@@ -469,7 +382,7 @@ clave "fa"
 instrumento "bajo"
 C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio</textarea>
 
-        <button type="button" class="btn btn-primary" id="btn-run">▶ Ejecutar, generar partitura y escuchar</button>
+        <button type="button" class="btn btn-primary" id="btn-run">▶ Ejecutar, dibujar y escuchar</button>
 
         <div class="msg-box ok" id="msg-box">Listo · 2 canales activos · 16 tiempos por mano.</div>
       </section>
@@ -491,18 +404,15 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         <pre id="box-ly" class="ly-pre hidden"></pre>
 
         <div class="player-strip">
-          <div class="player-row">
-            <button type="button" class="btn" id="btn-play">▶ Escuchar</button>
-            <button type="button" class="btn" id="btn-stop">■ Detener</button>
-            <span class="mono-xs" id="lbl-cur">0.0s</span>
-            <div class="prog-rail">
-              <div class="prog-val" id="prog-val"></div>
-            </div>
-            <span class="mono-xs" id="lbl-tot">0.0s</span>
-            <span class="mono-xs">Vol</span>
-            <input type="range" id="rng-vol" min="0" max="1" step="0.05" value="0.85" style="width: 68px;" />
+          <button type="button" class="btn" id="btn-play">▶ Escuchar</button>
+          <button type="button" class="btn" id="btn-stop">■ Detener</button>
+          <span class="mono-xs" id="lbl-cur">0.0s</span>
+          <div class="prog-rail">
+            <div class="prog-val" id="prog-val"></div>
           </div>
-          <audio id="wav-player" class="hidden" controls></audio>
+          <span class="mono-xs" id="lbl-tot">0.0s</span>
+          <span class="mono-xs">Vol</span>
+          <input type="range" id="rng-vol" min="0" max="1" step="0.05" value="0.82" style="width: 70px;" />
         </div>
       </section>
     </main>
@@ -531,13 +441,13 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     let curOct = 4;
     let curAcc = "natural";
     let ctxAudio = null;
-    let roomImpulse = null;
+    let busOut = null;
+    let reverbBuf = null;
     let activeVoices = [];
     let timers = [];
     let rafId = null;
     let playStart = 0;
     let playTotalMs = 0;
-    let lastWavUrl = null;
 
     const codeArea = document.getElementById("code-area");
     const msgBox = document.getElementById("msg-box");
@@ -549,35 +459,60 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     const lblCur = document.getElementById("lbl-cur");
     const lblTot = document.getElementById("lbl-tot");
     const rngVol = document.getElementById("rng-vol");
-    const wavPlayer = document.getElementById("wav-player");
-    const scoreModeLabel = document.getElementById("score-mode-label");
 
-    function getCtx() {
-      if (!ctxAudio) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          ctxAudio = new AC();
-          roomImpulse = createHallImpulse(ctxAudio, 1.25, 2.6);
-        }
-      }
-      if (ctxAudio && ctxAudio.state === "suspended") {
-        ctxAudio.resume();
-      }
-      return ctxAudio;
-    }
-
-    function createHallImpulse(ctx, seconds, decay) {
+    function makeReverbBuffer(ctx, sec = 1.2, decay = 2.6) {
       const rate = ctx.sampleRate;
-      const len = Math.floor(rate * seconds);
+      const len = Math.floor(rate * sec);
       const buf = ctx.createBuffer(2, len, rate);
       for (let ch = 0; ch < 2; ch++) {
-        const data = buf.getChannelData(ch);
+        const d = buf.getChannelData(ch);
         for (let i = 0; i < len; i++) {
-          const env = Math.pow(1 - i / len, decay);
-          data[i] = (Math.random() * 2 - 1) * env * 0.22;
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.22;
         }
       }
       return buf;
+    }
+
+    function getAudioBus() {
+      if (!ctxAudio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctxAudio = new AC();
+        reverbBuf = makeReverbBuffer(ctxAudio, 1.2, 2.6);
+
+        const comp = ctxAudio.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, ctxAudio.currentTime);
+        comp.knee.setValueAtTime(18, ctxAudio.currentTime);
+        comp.ratio.setValueAtTime(6, ctxAudio.currentTime);
+        comp.attack.setValueAtTime(0.01, ctxAudio.currentTime);
+        comp.release.setValueAtTime(0.18, ctxAudio.currentTime);
+
+        const dryGain = ctxAudio.createGain();
+        dryGain.gain.setValueAtTime(0.88, ctxAudio.currentTime);
+
+        const convolver = ctxAudio.createConvolver();
+        convolver.buffer = reverbBuf;
+        const wetGain = ctxAudio.createGain();
+        wetGain.gain.setValueAtTime(0.18, ctxAudio.currentTime);
+
+        const outGain = ctxAudio.createGain();
+        outGain.gain.setValueAtTime(Number(rngVol.value), ctxAudio.currentTime);
+
+        comp.connect(dryGain);
+        dryGain.connect(outGain);
+
+        comp.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(outGain);
+
+        outGain.connect(ctxAudio.destination);
+        busOut = { ctx: ctxAudio, input: comp, gain: outGain };
+      }
+      if (ctxAudio.state === "suspended") {
+        ctxAudio.resume();
+      }
+      busOut.gain.setTargetAtTime(Number(rngVol.value), ctxAudio.currentTime, 0.02);
+      return busOut;
     }
 
     function noteMidi(note, oct) {
@@ -604,161 +539,139 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         } catch (_) {}
       });
       activeVoices = [];
-      if (!wavPlayer.classList.contains("hidden")) {
-        wavPlayer.pause();
-        wavPlayer.currentTime = 0;
-      }
       progVal.style.width = "0%";
       lblCur.textContent = "0.0s";
     }
 
-    // Síntesis por familia instrumental para que cada timbre se distinga de verdad
-    function playInstrumentVoice(midi, durSec, delaySec, instRaw, isBass) {
-      const ctx = getCtx();
-      if (!ctx || midi == null) return;
+    // Síntesis por instrumento con armónicos, envolvente y vibrato sutil en cuerdas/flauta
+    function playInstrumentTone(midi, durSec, delaySec, instRaw, isBass) {
+      const bus = getAudioBus();
+      if (!bus || midi == null) return;
 
+      const ctx = bus.ctx;
       const t0 = ctx.currentTime + Math.max(0, delaySec);
       const f0 = midiFreq(midi);
-      const vol = Number(rngVol.value);
-      const inst = (instRaw || "piano").toLowerCase();
       const endT = t0 + durSec;
+      const inst = (instRaw || "piano").toLowerCase();
 
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
+      filter.Q.setValueAtTime(0.65, t0);
 
-      const masterEnv = ctx.createGain();
-      masterEnv.gain.setValueAtTime(0.0001, t0);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
 
+      let attack = 0.009;
+      let peak = 0.2;
+      let fOpen = Math.min(3400, f0 * 6.5);
+      let fClose = Math.max(120, f0 * 2.2);
+      let vibHz = 0;
+      let vibCents = 0;
       let partials = [];
-      let attack = 0.01;
-      let peak = 0.22;
-      let openCut = Math.min(3600, f0 * 7);
-      let closeCut = Math.min(1200, f0 * 2.5);
-      let vibratoDepth = 0;
-      let vibratoRate = 5.5;
 
       if (isBass || inst.includes("bajo") || inst.includes("bass")) {
         attack = 0.012;
-        peak = 0.28;
-        openCut = Math.min(480, f0 * 3.5);
-        closeCut = Math.max(75, f0 * 1.6);
+        peak = 0.26;
+        fOpen = Math.min(460, f0 * 3.4);
+        fClose = Math.max(70, f0 * 1.55);
         partials = [
-          { mult: 1, amp: 1.0, decay: 1.0, type: "sine" },
-          { mult: 2, amp: 0.28, decay: 0.55, type: "triangle" },
-          { mult: 3, amp: 0.06, decay: 0.25, type: "sine" }
+          { mult: 1, amp: 1.0, dec: 1.0, type: "sine" },
+          { mult: 2, amp: 0.24, dec: 0.55, type: "triangle" }
         ];
       } else if (inst.includes("violin") || inst.includes("chelo")) {
-        const isCello = inst.includes("chelo");
-        attack = isCello ? 0.11 : 0.085;
-        peak = isCello ? 0.23 : 0.19;
-        openCut = isCello ? Math.min(1500, f0 * 5) : Math.min(2800, f0 * 6);
-        closeCut = isCello ? Math.min(750, f0 * 2.5) : Math.min(1400, f0 * 3.2);
-        vibratoDepth = isCello ? 2.4 : 3.6;
-        vibratoRate = isCello ? 5.0 : 5.8;
+        const esChelo = inst.includes("chelo");
+        attack = esChelo ? 0.1 : 0.08;
+        peak = esChelo ? 0.22 : 0.18;
+        fOpen = esChelo ? Math.min(1450, f0 * 4.8) : Math.min(2600, f0 * 5.8);
+        fClose = esChelo ? Math.min(720, f0 * 2.4) : Math.min(1300, f0 * 3.0);
+        vibHz = esChelo ? 5.0 : 5.7;
+        vibCents = esChelo ? 12 : 16;
         partials = [
-          { mult: 1, amp: 0.85, decay: 1.0, type: "sawtooth" },
-          { mult: 2, amp: 0.45, decay: 0.9, type: "triangle" },
-          { mult: 3, amp: 0.22, decay: 0.75, type: "sine" }
+          { mult: 1, amp: 0.85, dec: 1.0, type: "sawtooth" },
+          { mult: 2, amp: 0.42, dec: 0.85, type: "triangle" },
+          { mult: 3, amp: 0.18, dec: 0.7, type: "sine" }
         ];
       } else if (inst.includes("flauta")) {
-        attack = 0.065;
-        peak = 0.21;
-        openCut = Math.min(2400, f0 * 4.5);
-        closeCut = Math.min(1500, f0 * 3.0);
-        vibratoDepth = 1.8;
-        vibratoRate = 5.2;
+        attack = 0.06;
+        peak = 0.2;
+        fOpen = Math.min(2300, f0 * 4.2);
+        fClose = Math.min(1400, f0 * 2.8);
+        vibHz = 5.2;
+        vibCents = 9;
         partials = [
-          { mult: 1, amp: 1.0, decay: 1.0, type: "sine" },
-          { mult: 2, amp: 0.18, decay: 0.85, type: "sine" },
-          { mult: 3, amp: 0.04, decay: 0.6, type: "triangle" }
+          { mult: 1, amp: 1.0, dec: 1.0, type: "sine" },
+          { mult: 2, amp: 0.16, dec: 0.8, type: "sine" }
         ];
       } else if (inst.includes("guitarra")) {
         attack = 0.006;
-        peak = 0.23;
-        openCut = Math.min(3200, f0 * 6.5);
-        closeCut = Math.min(700, f0 * 1.8);
+        peak = 0.22;
+        fOpen = Math.min(3000, f0 * 6.0);
+        fClose = Math.min(680, f0 * 1.8);
         partials = [
-          { mult: 1, amp: 0.9, decay: 0.95, type: "triangle" },
-          { mult: 2, amp: 0.48, decay: 0.65, type: "sine" },
-          { mult: 3, amp: 0.22, decay: 0.42, type: "triangle" },
-          { mult: 4, amp: 0.08, decay: 0.25, type: "sine" }
+          { mult: 1, amp: 0.9, dec: 0.95, type: "triangle" },
+          { mult: 2, amp: 0.45, dec: 0.65, type: "sine" },
+          { mult: 3, amp: 0.2, dec: 0.42, type: "triangle" }
         ];
       } else {
-        // Piano acústico: ataque de martillo + armónicos con decaimiento escalonado
         attack = 0.008;
-        peak = 0.22;
-        openCut = Math.min(3800, f0 * 8.0);
-        closeCut = Math.min(1150, f0 * 2.4);
+        peak = 0.21;
+        fOpen = Math.min(3600, f0 * 7.2);
+        fClose = Math.min(1150, f0 * 2.3);
         partials = [
-          { mult: 1, amp: 1.0, decay: 1.0, type: "sine" },
-          { mult: 2, amp: 0.46, decay: 0.68, type: "sine" },
-          { mult: 3, amp: 0.18, decay: 0.45, type: "triangle" },
-          { mult: 4, amp: 0.08, decay: 0.30, type: "sine" },
-          { mult: 5, amp: 0.03, decay: 0.18, type: "sine" }
+          { mult: 1, amp: 1.0, dec: 1.0, type: "sine" },
+          { mult: 2, amp: 0.42, dec: 0.68, type: "sine" },
+          { mult: 3, amp: 0.16, dec: 0.45, type: "triangle" },
+          { mult: 4, amp: 0.06, dec: 0.28, type: "sine" }
         ];
       }
 
-      filter.frequency.setValueAtTime(Math.max(120, openCut), t0);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(85, closeCut), t0 + Math.min(0.4, durSec * 0.85));
-      filter.Q.setValueAtTime(0.7, t0);
+      filter.frequency.setValueAtTime(Math.max(110, fOpen), t0);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(75, fClose), t0 + Math.min(0.38, durSec * 0.85));
 
-      const scaledPeak = Math.max(0.0002, peak * vol);
-      const release = Math.min(0.16, durSec * 0.35);
-      masterEnv.gain.linearRampToValueAtTime(scaledPeak, t0 + attack);
-      masterEnv.gain.exponentialRampToValueAtTime(Math.max(0.0002, scaledPeak * 0.5), t0 + Math.min(0.22, durSec * 0.45));
-      masterEnv.gain.exponentialRampToValueAtTime(0.0001, endT);
+      env.gain.linearRampToValueAtTime(peak, t0 + attack);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * 0.48), t0 + Math.min(0.22, durSec * 0.45));
+      env.gain.exponentialRampToValueAtTime(0.0001, endT);
 
       let lfo = null;
       let lfoGain = null;
-      if (vibratoDepth > 0) {
+      if (vibHz > 0 && vibCents > 0) {
         lfo = ctx.createOscillator();
         lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(vibratoRate, t0 + attack);
+        lfo.frequency.setValueAtTime(vibHz, t0 + attack);
         lfoGain.gain.setValueAtTime(0.0001, t0);
-        lfoGain.gain.linearRampToValueAtTime(vibratoDepth, t0 + attack + 0.12);
+        lfoGain.gain.linearRampToValueAtTime(vibCents, t0 + attack + 0.12);
         lfo.connect(lfoGain);
         lfo.start(t0);
-        lfo.stop(endT + 0.04);
+        lfo.stop(endT + 0.03);
         activeVoices.push(lfo, lfoGain);
       }
 
       partials.forEach((p) => {
         const osc = ctx.createOscillator();
-        const pGain = ctx.createGain();
-        const pEnd = t0 + Math.max(0.07, durSec * p.decay);
+        const pg = ctx.createGain();
+        const pEnd = t0 + Math.max(0.07, durSec * p.dec);
 
         osc.type = p.type;
         osc.frequency.setValueAtTime(f0 * p.mult, t0);
         if (lfoGain) {
-          lfoGain.connect(osc.frequency);
+          osc.detune.setValueAtTime(0, t0);
+          lfoGain.connect(osc.detune);
         }
 
-        pGain.gain.setValueAtTime(0.0001, t0);
-        pGain.gain.linearRampToValueAtTime(Math.max(0.0002, p.amp), t0 + Math.min(0.02, attack));
-        pGain.gain.exponentialRampToValueAtTime(0.0001, pEnd);
+        pg.gain.setValueAtTime(0.0001, t0);
+        pg.gain.linearRampToValueAtTime(Math.max(0.0002, p.amp), t0 + Math.min(0.02, attack));
+        pg.gain.exponentialRampToValueAtTime(0.0001, pEnd);
 
-        osc.connect(pGain);
-        pGain.connect(filter);
+        osc.connect(pg);
+        pg.connect(filter);
         osc.start(t0);
-        osc.stop(endT + 0.04);
-        activeVoices.push(osc, pGain);
+        osc.stop(endT + 0.03);
+        activeVoices.push(osc, pg);
       });
 
-      filter.connect(masterEnv);
-      masterEnv.connect(ctx.destination);
-
-      if (roomImpulse && vol > 0.02) {
-        const convolver = ctx.createConvolver();
-        convolver.buffer = roomImpulse;
-        const wetGain = ctx.createGain();
-        wetGain.gain.setValueAtTime(0.15 * vol, t0);
-        masterEnv.connect(convolver);
-        convolver.connect(wetGain);
-        wetGain.connect(ctx.destination);
-        activeVoices.push(convolver, wetGain);
-      }
-
-      activeVoices.push(filter, masterEnv);
+      filter.connect(env);
+      env.connect(bus.input);
+      activeVoices.push(filter, env);
     }
 
     function flashPianoKey(tag, ms = 240) {
@@ -772,7 +685,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       const cur = codeArea.value;
       const sep = cur.length > 0 && !cur.endsWith("\n") && !cur.endsWith(" ") ? "\n" : "";
       codeArea.value = cur + sep + str;
-      updateAll(false, false);
+      updateAll(false);
     }
 
     function buildPianoKeys() {
@@ -792,8 +705,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         key.textContent = `${name}${curOct}`;
 
         key.addEventListener("mousedown", () => {
-          const chosenInst = document.getElementById("sel-inst").value;
-          playInstrumentVoice(noteMidi(name, curOct), 0.55, 0, chosenInst, curOct <= 2);
+          const chosen = document.getElementById("sel-inst").value;
+          playInstrumentTone(noteMidi(name, curOct), 0.52, 0, chosen, curOct <= 2);
           flashPianoKey(tag, 220);
           insertSnippet(`${tag} `);
         });
@@ -812,8 +725,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
         key.addEventListener("mousedown", (e) => {
           e.stopPropagation();
-          const chosenInst = document.getElementById("sel-inst").value;
-          playInstrumentVoice(noteMidi(name, curOct), 0.55, 0, chosenInst, curOct <= 2);
+          const chosen = document.getElementById("sel-inst").value;
+          playInstrumentTone(noteMidi(name, curOct), 0.52, 0, chosen, curOct <= 2);
           flashPianoKey(tag, 220);
           insertSnippet(`${tag} `);
         });
@@ -981,10 +894,9 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       ].join("\n");
     }
 
-    function drawVexFallback({ canales }) {
+    function drawSheet({ canales }) {
       const root = document.getElementById("vf-root");
       root.innerHTML = "";
-      scoreModeLabel.textContent = "Partitura 4/4 · Figuras a la negra (4)";
 
       const VF = window.Vex && window.Vex.Flow ? window.Vex.Flow : null;
       if (!VF) {
@@ -1059,55 +971,9 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       });
     }
 
-    async function intentarPartituraServidor(parsed) {
-      drawVexFallback(parsed);
-      try {
-        const resp = await fetch("/api/partitura-svg", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ codigo: codeArea.value })
-        });
-        if (!resp.ok) return false;
-        const data = await resp.json();
-        if (data && data.ok && data.svg) {
-          document.getElementById("vf-root").innerHTML = data.svg;
-          scoreModeLabel.textContent = "Grabado con LilyPond (servidor)";
-          return true;
-        }
-      } catch (_) {}
-      return false;
-    }
-
-    async function intentarAudioServidor(parsed) {
-      try {
-        const resp = await fetch("/api/audio-wav", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ codigo: codeArea.value })
-        });
-        if (!resp.ok) {
-          wavPlayer.classList.add("hidden");
-          return false;
-        }
-        const blob = await resp.blob();
-        if (lastWavUrl) URL.revokeObjectURL(lastWavUrl);
-        lastWavUrl = URL.createObjectURL(blob);
-        wavPlayer.src = lastWavUrl;
-        wavPlayer.volume = Number(rngVol.value);
-        wavPlayer.classList.remove("hidden");
-        await wavPlayer.play();
-        msgBox.className = "msg-box ok";
-        msgBox.textContent = "Reproduciendo audio WAV renderizado en el servidor.";
-        return true;
-      } catch (_) {
-        wavPlayer.classList.add("hidden");
-        return false;
-      }
-    }
-
-    function startPianoPlayback({ tempo, canales }) {
+    function startPlayback({ tempo, canales }) {
       stopSound();
-      getCtx();
+      getAudioBus();
 
       const beatSec = 60 / tempo;
       const list = Object.values(canales);
@@ -1121,9 +987,9 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         ch.eventos.forEach((ev) => {
           if (ev.kind !== "note") return;
           const delayMs = ev.start * beatSec * 1000;
-          const durSec = Math.max(0.36, ev.dur * beatSec * 0.96);
+          const durSec = Math.max(0.35, ev.dur * beatSec * 0.94);
           const id = setTimeout(() => {
-            playInstrumentVoice(ev.midi, durSec, 0, ch.instrumento, isBass);
+            playInstrumentTone(ev.midi, durSec, 0, ch.instrumento, isBass);
             flashPianoKey(ev.tag, Math.min(420, durSec * 1000));
           }, delayMs);
           timers.push(id);
@@ -1144,10 +1010,11 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       rafId = requestAnimationFrame(tick);
     }
 
-    async function updateAll(play = false, fetchServer = false) {
+    function updateAll(play = false) {
       try {
         const parsed = parseBazilioText(codeArea.value);
         boxLy.textContent = makeLy(parsed);
+        drawSheet(parsed);
 
         const ch1 = parsed.canales[1] ? parsed.canales[1].tiempo : 0;
         const ch2 = parsed.canales[2] ? parsed.canales[2].tiempo : 0;
@@ -1156,21 +1023,10 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         beatsCheck.className = ok16 ? "chip-info valid" : "chip-info";
         beatsCheck.textContent = `Canal 1: ${ch1}t · Canal 2: ${ch2}t`;
 
-        if (fetchServer) {
-          await intentarPartituraServidor(parsed);
-        } else {
-          drawVexFallback(parsed);
-        }
-
         msgBox.className = "msg-box ok";
         msgBox.textContent = `OK · ${Object.keys(parsed.canales).length} canal(es) · ${parsed.tempo} BPM · ${ok16 ? "Cumple >=16 tiempos por mano" : "Revisa >=16 tiempos por mano"}.`;
 
-        if (play) {
-          const usoWav = await intentarAudioServidor(parsed);
-          if (!usoWav) {
-            startPianoPlayback(parsed);
-          }
-        }
+        if (play) startPlayback(parsed);
       } catch (err) {
         msgBox.className = "msg-box err";
         msgBox.textContent = err.message || "Error de sintaxis.";
@@ -1178,7 +1034,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     }
 
     rngVol.addEventListener("input", () => {
-      wavPlayer.volume = Number(rngVol.value);
+      if (busOut) busOut.gain.setTargetAtTime(Number(rngVol.value), busOut.ctx.currentTime, 0.02);
     });
 
     document.querySelectorAll("[data-oct]").forEach((b) => {
@@ -1238,7 +1094,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         'instrumento "bajo"',
         "C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio"
       ].join("\n");
-      updateAll(true, true);
+      updateAll(true);
     });
 
     document.getElementById("btn-dl-bzl").addEventListener("click", () => {
@@ -1259,8 +1115,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       } catch (_) {}
     });
 
-    document.getElementById("btn-run").addEventListener("click", () => updateAll(true, true));
-    document.getElementById("btn-play").addEventListener("click", () => updateAll(true, true));
+    document.getElementById("btn-run").addEventListener("click", () => updateAll(true));
+    document.getElementById("btn-play").addEventListener("click", () => updateAll(true));
     document.getElementById("btn-stop").addEventListener("click", () => {
       stopSound();
       msgBox.className = "msg-box";
@@ -1268,7 +1124,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     });
 
     buildPianoKeys();
-    updateAll(false, true);
+    updateAll(false);
   </script>
 </body>
 </html>
