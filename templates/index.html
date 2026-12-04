@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bazilio — Canales y Clave de Fa</title>
+  <title>Bazilio — Estudio de Partitura y Piano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -335,7 +335,12 @@
       border-radius: var(--r-md);
       padding: 12px;
       min-height: 270px;
-      overflow-x: auto;
+      overflow: auto;
+    }
+
+    .score-paper svg {
+      max-width: 100%;
+      height: auto;
     }
 
     pre.ly-pre {
@@ -355,13 +360,19 @@
 
     .player-strip {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       padding: 10px 12px;
       background: var(--bg-card);
       border: 1px solid var(--line-soft);
       border-radius: var(--r-md);
+    }
+
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .prog-rail {
@@ -385,6 +396,11 @@
       color: var(--text-dim);
     }
 
+    audio#wav-player {
+      width: 100%;
+      height: 34px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -395,7 +411,7 @@
     <header class="topbar">
       <div class="title-group">
         <h1>Bazilio · Canales y Clave de Fa</h1>
-        <span>Intérprete musical · Partitura de dos pentagramas · MIDI por canal</span>
+        <span>Partitura LilyPond / 4-4 · Audio WAV o piano en vivo · 16 tiempos por mano</span>
       </div>
       <div class="top-right">
         <span class="chip-info valid" id="beats-check">Canal 1: 16t · Canal 2: 16t</span>
@@ -428,7 +444,7 @@
         </div>
 
         <div class="panel-head">
-          <span class="mono-xs">Piano (síntesis de martillo y armónicos)</span>
+          <span class="mono-xs" id="score-mode-label">Piano interactivo</span>
           <div style="display: flex; gap: 4px; flex-wrap: wrap;">
             <button type="button" class="mini-toggle" data-oct="2">Oct 2</button>
             <button type="button" class="mini-toggle" data-oct="3">Oct 3</button>
@@ -455,7 +471,7 @@ clave "fa"
 instrumento "bajo"
 C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio</textarea>
 
-        <button type="button" class="btn btn-primary" id="btn-run">▶ Ejecutar, dibujar y escuchar</button>
+        <button type="button" class="btn btn-primary" id="btn-run">▶ Ejecutar, generar partitura y escuchar</button>
 
         <div class="msg-box ok" id="msg-box">Listo · 2 canales activos · 16 tiempos por mano.</div>
       </section>
@@ -477,15 +493,18 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         <pre id="box-ly" class="ly-pre hidden"></pre>
 
         <div class="player-strip">
-          <button type="button" class="btn" id="btn-play">▶ Escuchar</button>
-          <button type="button" class="btn" id="btn-stop">■ Detener</button>
-          <span class="mono-xs" id="lbl-cur">0.0s</span>
-          <div class="prog-rail">
-            <div class="prog-val" id="prog-val"></div>
+          <div class="player-row">
+            <button type="button" class="btn" id="btn-play">▶ Piano / Audio</button>
+            <button type="button" class="btn" id="btn-stop">■ Detener</button>
+            <span class="mono-xs" id="lbl-cur">0.0s</span>
+            <div class="prog-rail">
+              <div class="prog-val" id="prog-val"></div>
+            </div>
+            <span class="mono-xs" id="lbl-tot">0.0s</span>
+            <span class="mono-xs">Vol</span>
+            <input type="range" id="rng-vol" min="0" max="1" step="0.05" value="0.85" style="width: 68px;" />
           </div>
-          <span class="mono-xs" id="lbl-tot">0.0s</span>
-          <span class="mono-xs">Vol</span>
-          <input type="range" id="rng-vol" min="0" max="1" step="0.05" value="0.85" style="width: 70px;" />
+          <audio id="wav-player" class="hidden" controls></audio>
         </div>
       </section>
     </main>
@@ -520,6 +539,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     let rafId = null;
     let playStart = 0;
     let playTotalMs = 0;
+    let lastWavUrl = null;
 
     const codeArea = document.getElementById("code-area");
     const msgBox = document.getElementById("msg-box");
@@ -531,6 +551,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     const lblCur = document.getElementById("lbl-cur");
     const lblTot = document.getElementById("lbl-tot");
     const rngVol = document.getElementById("rng-vol");
+    const wavPlayer = document.getElementById("wav-player");
+    const scoreModeLabel = document.getElementById("score-mode-label");
 
     function getCtx() {
       if (!ctxAudio) {
@@ -546,7 +568,6 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       return ctxAudio;
     }
 
-    // Reverberación corta de sala para dar cuerpo de piano acústico
     function createHallImpulse(ctx, seconds, decay) {
       const rate = ctx.sampleRate;
       const len = Math.floor(rate * seconds);
@@ -585,11 +606,14 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         } catch (_) {}
       });
       activeVoices = [];
+      if (!wavPlayer.classList.contains("hidden")) {
+        wavPlayer.pause();
+        wavPlayer.currentTime = 0;
+      }
       progVal.style.width = "0%";
       lblCur.textContent = "0.0s";
     }
 
-    // Modelo de cuerda percutida con armónicos decrecientes y filtro de martillo
     function playPianoVoice(midi, durSec, delaySec, isBass) {
       const ctx = getCtx();
       if (!ctx || midi == null) return;
@@ -668,7 +692,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       const cur = codeArea.value;
       const sep = cur.length > 0 && !cur.endsWith("\n") && !cur.endsWith(" ") ? "\n" : "";
       codeArea.value = cur + sep + str;
-      updateAll(false);
+      updateAll(false, false);
     }
 
     function buildPianoKeys() {
@@ -875,9 +899,10 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       ].join("\n");
     }
 
-    function drawSheet({ canales }) {
+    function drawVexFallback({ canales }) {
       const root = document.getElementById("vf-root");
       root.innerHTML = "";
+      scoreModeLabel.textContent = "Piano interactivo · VexFlow 4/4 (negras)";
 
       const VF = window.Vex && window.Vex.Flow ? window.Vex.Flow : null;
       if (!VF) {
@@ -952,7 +977,53 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       });
     }
 
-    function startAudio({ tempo, canales }) {
+    async function intentarPartituraServidor(parsed) {
+      drawVexFallback(parsed);
+      try {
+        const resp = await fetch("/api/partitura-svg", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ codigo: codeArea.value })
+        });
+        if (!resp.ok) return false;
+        const data = await resp.json();
+        if (data && data.ok && data.svg) {
+          document.getElementById("vf-root").innerHTML = data.svg;
+          scoreModeLabel.textContent = "Grabado con LilyPond (servidor)";
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    async function intentarAudioServidor(parsed) {
+      try {
+        const resp = await fetch("/api/audio-wav", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ codigo: codeArea.value })
+        });
+        if (!resp.ok) {
+          wavPlayer.classList.add("hidden");
+          return false;
+        }
+        const blob = await resp.blob();
+        if (lastWavUrl) URL.revokeObjectURL(lastWavUrl);
+        lastWavUrl = URL.createObjectURL(blob);
+        wavPlayer.src = lastWavUrl;
+        wavPlayer.volume = Number(rngVol.value);
+        wavPlayer.classList.remove("hidden");
+        await wavPlayer.play();
+        msgBox.className = "msg-box ok";
+        msgBox.textContent = "Reproduciendo audio WAV renderizado en el servidor.";
+        return true;
+      } catch (_) {
+        wavPlayer.classList.add("hidden");
+        return false;
+      }
+    }
+
+    function startPianoPlayback({ tempo, canales }) {
       stopSound();
       getCtx();
 
@@ -991,11 +1062,10 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       rafId = requestAnimationFrame(tick);
     }
 
-    function updateAll(play = false) {
+    async function updateAll(play = false, fetchServer = false) {
       try {
         const parsed = parseBazilioText(codeArea.value);
         boxLy.textContent = makeLy(parsed);
-        drawSheet(parsed);
 
         const ch1 = parsed.canales[1] ? parsed.canales[1].tiempo : 0;
         const ch2 = parsed.canales[2] ? parsed.canales[2].tiempo : 0;
@@ -1004,15 +1074,30 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         beatsCheck.className = ok16 ? "chip-info valid" : "chip-info";
         beatsCheck.textContent = `Canal 1: ${ch1}t · Canal 2: ${ch2}t`;
 
+        if (fetchServer) {
+          await intentarPartituraServidor(parsed);
+        } else {
+          drawVexFallback(parsed);
+        }
+
         msgBox.className = "msg-box ok";
         msgBox.textContent = `OK · ${Object.keys(parsed.canales).length} canal(es) · ${parsed.tempo} BPM · ${ok16 ? "Cumple >=16 tiempos por mano" : "Revisa >=16 tiempos por mano"}.`;
 
-        if (play) startAudio(parsed);
+        if (play) {
+          const usoWav = await intentarAudioServidor(parsed);
+          if (!usoWav) {
+            startPianoPlayback(parsed);
+          }
+        }
       } catch (err) {
         msgBox.className = "msg-box err";
         msgBox.textContent = err.message || "Error de sintaxis.";
       }
     }
+
+    rngVol.addEventListener("input", () => {
+      wavPlayer.volume = Number(rngVol.value);
+    });
 
     document.querySelectorAll("[data-oct]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -1071,7 +1156,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
         'instrumento "bajo"',
         "C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silencio G2 C2 silencio"
       ].join("\n");
-      updateAll(true);
+      updateAll(true, true);
     });
 
     document.getElementById("btn-dl-bzl").addEventListener("click", () => {
@@ -1092,8 +1177,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       } catch (_) {}
     });
 
-    document.getElementById("btn-run").addEventListener("click", () => updateAll(true));
-    document.getElementById("btn-play").addEventListener("click", () => updateAll(true));
+    document.getElementById("btn-run").addEventListener("click", () => updateAll(true, true));
+    document.getElementById("btn-play").addEventListener("click", () => updateAll(true, true));
     document.getElementById("btn-stop").addEventListener("click", () => {
       stopSound();
       msgBox.className = "msg-box";
@@ -1101,7 +1186,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     });
 
     buildPianoKeys();
-    updateAll(false);
+    updateAll(false, true);
   </script>
 </body>
 </html>
