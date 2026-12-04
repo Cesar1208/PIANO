@@ -1,200 +1,285 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Editor de Partituras - ANTLR</title>
-    <script src="https://cdn.jsdelivr.net/npm/vexflow@1.2.93/releases/vexflow-min.js"></script>
-    <style>
-        body { font-family: 'Courier New', Courier, monospace; margin: 40px; background-color: #fff; color: #000; }
-        h2 { border-bottom: 2px solid #000; padding-bottom: 5px; width: fit-content; }
-        .toolbar { margin: 20px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        input[type="text"] { padding: 8px; font-size: 16px; width: 350px; border: 1px solid #000; font-family: monospace; }
-        button { background-color: #000; color: #fff; border: none; padding: 10px 20px; font-size: 15px; cursor: pointer; font-family: monospace; }
-        button:hover { background-color: #333; }
-        .score-box { border: 1px dashed #999; padding: 25px; margin-top: 20px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #fff; border-radius: 4px; overflow-x: auto; }
-        .score-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #333; }
-        #outputStatus { margin-top: 15px; font-size: 13px; color: #555; text-align: center; }
-
-        @media (max-width: 768px) {
-            body { margin: 15px; }
-            input[type="text"], button { width: 100%; }
-            .toolbar { flex-direction: column; align-items: stretch; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazilio Studio — Piano, Canales y Clave de Fa</title>
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@1.2.93/releases/vexflow-min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #1b2434;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --border: #263248;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1d2b45 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 18px 50px; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .top h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+    .top p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    textarea {
+      width: 100%; min-height: 150px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-2);
+      color: #e2e8f0; padding: 12px; font-family: 'Fira Code', monospace;
+      font-size: 14px; line-height: 1.5; resize: vertical;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button {
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: scale(0.98); }
+    .btn-play { background: linear-gradient(135deg, #10b981, #059669); color: #04130c; }
+    .btn-main { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .status {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: var(--card-2); color: var(--muted); font-size: 0.9rem;
+    }
+    .piano-box { overflow-x: auto; padding: 8px 0; }
+    .piano {
+      position: relative; display: flex; width: 560px; height: 170px;
+      margin: 0 auto; user-select: none; background: #090c12;
+      padding: 6px 6px 0; border-radius: 12px; border: 1px solid #334155;
+    }
+    .wkey {
+      flex: 1; background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+      border: 1px solid #1e293b; border-radius: 0 0 8px 8px;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 10px; color: #0f172a; font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; z-index: 1;
+    }
+    .wkey.active { background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%); color: #fff; }
+    .bkey {
+      position: absolute; top: 6px; width: 34px; height: 104px;
+      background: linear-gradient(180deg, #334155 0%, #090d16 100%);
+      border: 1px solid #020617; border-radius: 0 0 6px 6px;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 8px; color: #cbd5e1; font-size: 0.68rem;
+      cursor: pointer; z-index: 2;
+    }
+    .bkey.active { background: linear-gradient(180deg, #34d399 0%, #059669 100%); color: #052e16; }
+    .score { background: #fff; color: #111; border-radius: 12px; padding: 14px; overflow-x: auto; min-height: 155px; }
+    pre {
+      margin: 0; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1;
+    }
+  </style>
 </head>
 <body>
-
-    <h2>Editor de partituras</h2>
-
-    <div class="toolbar">
-        <input type="text" id="cajaNotas" value="C4 D4 E4 C4 B3 A3 C4 C4">
-        <button onclick="procesarYReproducir()">Reproducir</button>
-        <button onclick="guardarArchivoBlz()">Guardar .blz</button>
-        <button onclick="window.print()">Guardar PDF</button>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Bazilio Studio — Canales y Clave de Fa</h1>
+        <p>Intérprete Python + Piano Interactivo + Partitura de Dos Manos</p>
+      </div>
+      <div>
+        <label style="color:var(--muted);font-size:0.88rem;">Octava:</label>
+        <select id="octava" style="background:var(--card-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;">
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
     </div>
 
-    <div class="score-box">
-        <div class="score-title">Vista Previa y Audio</div>
-        <div id="pentagrama"></div>
-        <p id="outputStatus">[ Escribe tus notas y presiona Reproducir ]</p>
+    <div class="card">
+      <textarea id="cajaNotas">tempo 110
+
+canal 1
+clave "sol"
+E4 F4 G4 A4 G4 F4 E4 D4 C4 D4 E4 F4 G4 A4 G4 E4
+
+canal 2
+clave "fa"
+instrumento "bajo"
+C3 silencio G2 silencio C3 silencio G2 silencio A2 silencio E2 silencio F2 silencio G2 silencio</textarea>
+
+      <div class="btns">
+        <button class="btn-play" onclick="procesarYReproducir()">▶ Reproducir y Dibujar</button>
+        <button class="btn-ghost" onclick="insertar('silencio')">+ silencio</button>
+        <button class="btn-ghost" onclick="insertar('canal 2\nclave "fa"')">+ canal 2 (Fa)</button>
+        <button class="btn-main" onclick="guardarBzl()">Descargar .bzl</button>
+        <button class="btn-ghost" onclick="window.print()">Guardar PDF</button>
+      </div>
+      <div id="status" class="status">Listo para interpretar tu pieza.</div>
     </div>
 
-    <script>
-        const frecuencias = {
-            'C': 261.63, 'C#': 277.18, 'Db': 277.18,
-            'D': 293.66, 'D#': 311.13, 'Eb': 311.13,
-            'E': 329.63,
-            'F': 349.23, 'F#': 369.99, 'Gb': 369.99,
-            'G': 392.00, 'G#': 415.30, 'Ab': 415.30,
-            'A': 440.00, 'A#': 466.16, 'Bb': 466.16,
-            'B': 493.88
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">Piano interactivo</div>
+      <div class="piano-box">
+        <div id="piano" class="piano"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">Pentagrama</div>
+      <div class="score"><div id="pentagrama"></div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">Código LilyPond (.ly)</div>
+      <pre id="lilypondOut"></pre>
+    </div>
+  </div>
+
+  <script>
+    const baseFreq = {
+      'C': 261.63, 'C#': 277.18, 'D': 293.66, 'D#': 311.13,
+      'E': 329.63, 'F': 349.23, 'F#': 369.99, 'G': 392.00,
+      'G#': 415.30, 'A': 440.00, 'A#': 466.16, 'B': 493.88
+    };
+    let audioCtx = null;
+    function ctxAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function freqNota(nota) {
+      const m = nota.match(/^([A-Ga-g])([#b])?([0-8])$/);
+      if (!m) return 440;
+      const mapB = { 'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#' };
+      const k = mapB[m[1].toUpperCase() + (m[2] || '')] || (m[1].toUpperCase() + (m[2] || ''));
+      return (baseFreq[k] || 440) * Math.pow(2, parseInt(m[3], 10) - 4);
+    }
+    function tocarTono(nota, dur = 0.35, delay = 0) {
+      const c = ctxAudio();
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'triangle';
+      const t0 = c.currentTime + delay;
+      osc.frequency.setValueAtTime(freqNota(nota), t0);
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.linearRampToValueAtTime(0.35, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain); gain.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + dur);
+    }
+    function insertar(txt) {
+      const el = document.getElementById("cajaNotas");
+      el.value = el.value + (el.value.trim() ? " " : "") + txt;
+    }
+    function resaltar(nota) {
+      const m = nota.match(/^([A-Ga-g])([#b])?([0-8])$/);
+      if (!m) return;
+      const k = m[1].toUpperCase() + (m[2] || '');
+      const el = document.querySelector(`[data-k="${k}"]`);
+      if (el) {
+        el.classList.add("active");
+        setTimeout(() => el.classList.remove("active"), 240);
+      }
+    }
+    function montarPiano() {
+      const p = document.getElementById("piano");
+      p.innerHTML = "";
+      ['C','D','E','F','G','A','B'].forEach(b => {
+        const d = document.createElement("div");
+        d.className = "wkey"; d.dataset.k = b; d.innerText = b;
+        d.onclick = () => {
+          const n = `${b}${document.getElementById("octava").value}`;
+          tocarTono(n); insertar(n);
+          d.classList.add("active"); setTimeout(() => d.classList.remove("active"), 180);
         };
-
-        function obtenerFrecuencia(notaStr) {
-            let letra = notaStr[0].toUpperCase();
-            let alt = '';
-            let octavaIndex = 1;
-            
-            if (notaStr.length > 2 && (notaStr[1] === '#' || notaStr[1] === 'b')) {
-                alt = notaStr[1];
-                octavaIndex = 2;
-            }
-            let octava = parseInt(notaStr[octavaIndex]) || 4;
-            let baseFreq = frecuencias[letra + alt] || 440;
-            return baseFreq * Math.pow(2, octava - 4);
+        p.appendChild(d);
+      });
+      [{k:'C#',l:56},{k:'D#',l:136},{k:'F#',l:296},{k:'G#',l:376},{k:'A#',l:456}].forEach(bk => {
+        const d = document.createElement("div");
+        d.className = "bkey"; d.dataset.k = bk.k; d.style.left = bk.l + "px"; d.innerText = bk.k;
+        d.onclick = (e) => {
+          e.stopPropagation();
+          const n = `${bk.k}${document.getElementById("octava").value}`;
+          tocarTono(n); insertar(n);
+          d.classList.add("active"); setTimeout(() => d.classList.remove("active"), 180);
+        };
+        p.appendChild(d);
+      });
+    }
+    function dibujar(notas) {
+      const div = document.getElementById("pentagrama");
+      div.innerHTML = "";
+      if (!notas || !notas.length) return;
+      const r = new Vex.Flow.Renderer(div, Vex.Flow.Renderer.Backends.SVG);
+      const compases = [];
+      for (let i = 0; i < notas.length; i += 4) compases.push(notas.slice(i, i + 4));
+      const w = 230;
+      r.resize(Math.max(650, compases.length * w + 30), 145);
+      const ctx = r.getContext();
+      let x = 15;
+      compases.forEach((grp, idx) => {
+        const st = new Vex.Flow.Stave(x, 30, w);
+        if (idx === 0) st.addClef("treble").addTimeSignature("C");
+        st.setContext(ctx).draw();
+        const vNotes = grp.map(n => {
+          const m = n.match(/^([A-Ga-g])([#b])?([0-8])$/);
+          return new Vex.Flow.StaveNote({
+            keys: [`${(m?m[1]:'c').toLowerCase()}${(m&&m[2])||''}/${(m&&m[3])||'4'}`],
+            duration: "q"
+          });
+        });
+        const v = new Vex.Flow.Voice({ num_beats: vNotes.length, beat_value: 4 });
+        v.addTickables(vNotes);
+        new Vex.Flow.Formatter().joinVoices([v]).format([v], w - 70);
+        v.draw(ctx, st);
+        x += w;
+      });
+    }
+    async function procesarYReproducir() {
+      const st = document.getElementById("status");
+      st.innerText = "Procesando en Python...";
+      try {
+        const resp = await fetch("/analizar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notas: document.getElementById("cajaNotas").value })
+        });
+        const data = await resp.json();
+        if (data.status === "success") {
+          st.innerText = `✔ ${data.eventos.length} eventos listos a ${data.tempo} BPM`;
+          document.getElementById("lilypondOut").innerText = data.lilypond || "";
+          dibujar(data.notas);
+          const beat = 60 / Math.max(20, Math.min(300, data.tempo || 120));
+          data.eventos.forEach(ev => {
+            const delay = ev.inicio * beat;
+            tocarTono(ev.nota, Math.max(0.15, ev.dur * beat * 0.9), delay);
+            setTimeout(() => resaltar(ev.nota), delay * 1000);
+          });
+        } else {
+          st.innerText = "✖ " + data.mensaje;
         }
-
-        // Sintetizador estilo piano acústico
-        function reproducirAudio(notas) {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            let tiempoInicio = audioCtx.currentTime;
-            const duracionNota = 0.45;
-
-            notas.forEach((nota, index) => {
-                let freq = obtenerFrecuencia(nota);
-                let osc = audioCtx.createOscillator();
-                let gain = audioCtx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, tiempoInicio + (index * duracionNota));
-
-                let tiempoNota = tiempoInicio + (index * duracionNota);
-                gain.gain.setValueAtTime(0.001, tiempoNota);
-                gain.gain.linearRampToValueAtTime(0.6, tiempoNota + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, tiempoNota + duracionNota);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start(tiempoNota);
-                osc.stop(tiempoNota + duracionNota);
-            });
-        }
-
-        // Renderizado visual con VexFlow
-        function renderizarPentagrama(notasArray) {
-            const div = document.getElementById("pentagrama");
-            div.innerHTML = "";
-
-            const renderer = new Vex.Flow.Renderer(div, Vex.Flow.Renderer.Backends.SVG);
-            renderer.resize(650, 160);
-            const context = renderer.getContext();
-
-            let compasesNotas = [];
-            for (let i = 0; i < notasArray.length; i += 4) {
-                compasesNotas.push(notasArray.slice(i, i + 4));
-            }
-
-            let startX = 10;
-            let staveWidth = 280;
-
-            compasesNotas.forEach((grupoNotas, index) => {
-                const stave = new Vex.Flow.Stave(startX, 45, staveWidth);
-                
-                if (index === 0) {
-                    stave.addClef("treble").addTimeSignature("C");
-                    context.setFont("Arial", 12, "bold");
-                    context.fillText("♩ = 120", startX + 45, 30);
-                }
-                
-                stave.setContext(context).draw();
-
-                let vexNotes = grupoNotas.map(n => {
-                    let letra = n[0].toLowerCase();
-                    let resto = n.slice(1);
-                    let alt = '';
-                    let octava = '4';
-
-                    if (resto.includes('#')) {
-                        alt = '#';
-                        octava = resto.replace('#', '');
-                    } else if (resto.includes('b')) {
-                        alt = 'b';
-                        octava = resto.replace('b', '');
-                    } else {
-                        octava = resto;
-                    }
-
-                    return new Vex.Flow.StaveNote({ 
-                        keys: [`${letra}${alt}/${octava}`], 
-                        duration: "q" 
-                    });
-                });
-
-                if (vexNotes.length > 0) {
-                    const voice = new Vex.Flow.Voice({ num_beats: vexNotes.length, beat_value: 4 });
-                    voice.addTickables(vexNotes);
-
-                    const formatter = new Vex.Flow.Formatter().joinVoices([voice]);
-                    formatter.format([voice], staveWidth - 80);
-
-                    voice.draw(context, stave);
-                }
-
-                startX += staveWidth;
-            });
-        }
-
-        async function procesarYReproducir() {
-            const notasTexto = document.getElementById("cajaNotas").value;
-            const statusBox = document.getElementById("outputStatus");
-            
-            statusBox.innerText = "Validando sintaxis con ANTLR...";
-
-            try {
-                const response = await fetch('/analizar', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ notas: notasTexto })
-                });
-
-                const resultado = await response.json();
-                
-                if (resultado.status === "success") {
-                    statusBox.innerText = "¡Notas procesadas por ANTLR con éxito!: " + JSON.stringify(resultado.notas);
-                    renderizarPentagrama(resultado.notas);
-                    reproducirAudio(resultado.notas);
-                } else {
-                    statusBox.innerText = "Error de sintaxis en ANTLR: " + resultado.mensaje;
-                }
-            } catch (err) {
-                statusBox.innerText = "Error de conexión con el servidor.";
-            }
-        }
-
-        function guardarArchivoBlz() {
-            const textoNotas = document.getElementById("cajaNotas").value;
-            const blob = new Blob([textoNotas], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            
-            link.href = url;
-            link.download = "partitura.blz";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        }
-    </script>
+      } catch (e) {
+        st.innerText = "✖ Error de conexión con el servidor.";
+      }
+    }
+    function guardarBzl() {
+      const blob = new Blob([document.getElementById("cajaNotas").value], { type: "text/plain;charset=utf-8" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u; a.download = "composicion_dos_manos.bzl";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(u);
+    }
+    montarPiano();
+  </script>
 </body>
 </html>
