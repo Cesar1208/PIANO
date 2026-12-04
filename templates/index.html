@@ -22,7 +22,6 @@
       --accent-amber-hover: #ebb86e;
       --accent-sage: #4ea885;
       --accent-sage-hover: #5bb893;
-      --danger: #e06c75;
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 7px;
@@ -46,7 +45,7 @@
     }
 
     .studio-wrap {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 24px 20px 48px;
       display: flex;
@@ -127,12 +126,12 @@
 
     .grid-main {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 1.05fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .grid-main {
         grid-template-columns: 1fr;
       }
@@ -169,7 +168,7 @@
 
     textarea.code-editor {
       width: 100%;
-      min-height: 270px;
+      min-height: 255px;
       resize: vertical;
       background: var(--bg-editor);
       color: #e8ecf2;
@@ -177,7 +176,7 @@
       border-radius: var(--radius-md);
       padding: 14px 16px;
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.65;
       outline: none;
       transition: border-color 0.15s ease;
@@ -195,11 +194,11 @@
 
     button {
       font-family: var(--font-sans);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
-      padding: 9px 14px;
+      padding: 9px 13px;
       cursor: pointer;
       transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
       display: inline-flex;
@@ -271,16 +270,16 @@
       background: var(--bg-editor);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 18px 14px 14px;
+      padding: 16px 12px 12px;
       overflow-x: auto;
     }
 
     .piano-keys {
       position: relative;
       display: flex;
-      width: 560px;
-      min-width: 560px;
-      height: 176px;
+      width: 532px;
+      min-width: 532px;
+      height: 168px;
       margin: 0 auto;
       user-select: none;
     }
@@ -288,7 +287,7 @@
     .white-key {
       flex: 1;
       height: 100%;
-      background: linear-gradient(180deg, #fafbfc 0%, #eceef2 100%);
+      background: linear-gradient(180deg, #fafbfc 0%, #e9edf2 100%);
       border: 1px solid #1a1c22;
       border-bottom-width: 5px;
       border-radius: 0 0 8px 8px;
@@ -298,14 +297,14 @@
       align-items: center;
       padding-bottom: 10px;
       color: #23262e;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.08s ease, transform 0.06s ease;
     }
 
     .white-key:hover {
-      background: linear-gradient(180deg, #ffffff 0%, #e1e5ec 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #dfe4ec 100%);
     }
 
     .white-key.active,
@@ -318,8 +317,8 @@
     .black-key {
       position: absolute;
       top: 0;
-      width: 34px;
-      height: 108px;
+      width: 32px;
+      height: 102px;
       background: linear-gradient(180deg, #323642 0%, #14161b 100%);
       border: 1px solid #0b0c0f;
       border-bottom-width: 4px;
@@ -332,7 +331,7 @@
       padding-bottom: 8px;
       color: #d6dae3;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       cursor: pointer;
       transition: background 0.08s ease, transform 0.06s ease;
     }
@@ -353,8 +352,8 @@
       background: #ffffff;
       color: #141518;
       border-radius: var(--radius-md);
-      padding: 14px;
-      min-height: 195px;
+      padding: 12px;
+      min-height: 245px;
       overflow-x: auto;
     }
 
@@ -367,13 +366,13 @@
       font-family: var(--font-mono);
       font-size: 0.82rem;
       line-height: 1.6;
-      max-height: 260px;
+      max-height: 250px;
       overflow: auto;
       white-space: pre;
     }
 
     .shortcuts-hint {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -383,7 +382,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 4px;
       padding: 1px 5px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-main);
     }
   </style>
@@ -443,13 +442,13 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
         <div id="status-bar" class="status-bar is-ok">
           <span id="status-text">Listo para interpretar o tocar en el piano.</span>
-          <span id="tempo-text">120 BPM</span>
+          <span id="tempo-text">110 BPM</span>
         </div>
 
         <div class="panel" style="padding: 14px; background: var(--bg-elevated);">
           <div class="panel-header">
             <h3 class="panel-title">Piano interactivo</h3>
-            <span class="shortcuts-hint">Teclado: <kbd>A</kbd>–<kbd>K</kbd> blancas, <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> negras</span>
+            <span class="shortcuts-hint">Teclado: <kbd>A</kbd>–<kbd>J</kbd> blancas, <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> negras</span>
           </div>
           <div class="piano-stage">
             <div id="piano-keys" class="piano-keys"></div>
@@ -470,27 +469,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
           <h2 class="panel-title">Código LilyPond (.ly)</h2>
           <button type="button" id="btn-copy-ly" class="btn-ghost" style="padding: 6px 11px; font-size: 0.8rem;">Copiar .ly</button>
         </div>
-        <pre id="ly-output" class="ly-code">\version "2.24.0"
-\score {
-  \new PianoStaff <<
-    \new Staff = "canal1" {
-      \clef treble
-      \set Staff.midiInstrument = #"acoustic grand"
-      \absolute {
-        c'4 d'4 e'4 f'4 g'4 a'4 b'4 c''4 c''4 b'4 a'4 g'4 f'4 e'4 d'4 c'4
-      }
-    }
-    \new Staff = "canal2" {
-      \clef bass
-      \set Staff.midiInstrument = #"acoustic bass"
-      \absolute {
-        c,4 r4 g,4 r4 c,4 r4 g,4 r4 f,4 r4 g,4 r4 c,4 r4 g,4 r4
-      }
-    }
-  >>
-  \layout { }
-  \midi { \tempo 4 = 110 }
-}</pre>
+        <pre id="ly-output" class="ly-code"></pre>
       </section>
     </main>
   </div>
@@ -507,13 +486,13 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     };
 
     const WHITE_NOTES = [
-      { label: "C", note: "C", hotKey: "A", offset: 0 },
-      { label: "D", note: "D", hotKey: "S", offset: 1 },
-      { label: "E", note: "E", hotKey: "D", offset: 2 },
-      { label: "F", note: "F", hotKey: "F", offset: 3 },
-      { label: "G", note: "G", hotKey: "G", offset: 4 },
-      { label: "A", note: "A", hotKey: "H", offset: 5 },
-      { label: "B", note: "B", hotKey: "J", offset: 6 }
+      { label: "C", note: "C", hotKey: "A" },
+      { label: "D", note: "D", hotKey: "S" },
+      { label: "E", note: "E", hotKey: "D" },
+      { label: "F", note: "F", hotKey: "F" },
+      { label: "G", note: "G", hotKey: "G" },
+      { label: "A", note: "A", hotKey: "H" },
+      { label: "B", note: "B", hotKey: "J" }
     ];
 
     const BLACK_NOTES = [
@@ -525,6 +504,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     ];
 
     let audioCtx = null;
+    let activeNodes = [];
     let playbackTimers = [];
     let currentChannel = 1;
     let currentClef = "sol";
@@ -562,36 +542,71 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function playTone(midi, durationSec = 0.42, startTimeOffset = 0, channelNum = 1) {
+    function playTone(midi, durationSec = 0.45, startTimeOffset = 0, channelNum = 1) {
       const ctx = ensureAudioContext();
       if (!ctx || midi == null) return;
 
-      const startAt = ctx.currentTime + Math.max(0, startTimeOffset);
-      const osc = ctx.createOscillator();
-      const subOsc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
+      const now = ctx.currentTime + Math.max(0, startTimeOffset);
       const isBass = channelNum >= 2;
-      osc.type = isBass ? "triangle" : "sine";
-      subOsc.type = "triangle";
-
       const freq = midiToFreq(midi);
-      osc.frequency.setValueAtTime(freq, startAt);
-      subOsc.frequency.setValueAtTime(freq, startAt);
 
-      const peakGain = isBass ? 0.22 : 0.18;
-      gain.gain.setValueAtTime(0.0001, startAt);
-      gain.gain.exponentialRampToValueAtTime(peakGain, startAt + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+      const oscMain = ctx.createOscillator();
+      const oscHarm = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const harmGain = ctx.createGain();
+      const masterGain = ctx.createGain();
 
-      osc.connect(gain);
-      subOsc.connect(gain);
-      gain.connect(ctx.destination);
+      if (isBass) {
+        oscMain.type = "triangle";
+        oscHarm.type = "sine";
+        oscHarm.frequency.setValueAtTime(freq * 2, now);
+        harmGain.gain.setValueAtTime(0.14, now);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(Math.min(950, freq * 5), now);
+        filter.Q.setValueAtTime(1.2, now);
+      } else {
+        oscMain.type = "triangle";
+        oscHarm.type = "sine";
+        oscHarm.frequency.setValueAtTime(freq * 2, now);
+        harmGain.gain.setValueAtTime(0.22, now);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(Math.min(3600, freq * 6), now);
+        filter.Q.setValueAtTime(0.8, now);
+      }
 
-      osc.start(startAt);
-      subOsc.start(startAt);
-      osc.stop(startAt + durationSec + 0.03);
-      subOsc.stop(startAt + durationSec + 0.03);
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      const peak = isBass ? 0.24 : 0.20;
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.linearRampToValueAtTime(peak, now + 0.015);
+      masterGain.gain.exponentialRampToValueAtTime(peak * 0.65, now + Math.min(0.14, durationSec * 0.4));
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      oscMain.connect(filter);
+      oscHarm.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      oscMain.start(now);
+      oscHarm.start(now);
+      oscMain.stop(now + durationSec + 0.04);
+      oscHarm.stop(now + durationSec + 0.04);
+
+      activeNodes.push(oscMain, oscHarm, masterGain);
+    }
+
+    function stopPlayback() {
+      playbackTimers.forEach((id) => clearTimeout(id));
+      playbackTimers = [];
+
+      activeNodes.forEach((node) => {
+        try {
+          if (typeof node.stop === "function") node.stop();
+          if (typeof node.disconnect === "function") node.disconnect();
+        } catch (_) {}
+      });
+      activeNodes = [];
     }
 
     function highlightKey(noteFull, durationMs = 320) {
@@ -613,12 +628,12 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       const container = document.getElementById("piano-keys");
       container.innerHTML = "";
 
-      const whiteWidth = 560 / WHITE_NOTES.length;
+      const whiteWidth = 532 / WHITE_NOTES.length;
+      const oct = Number(octaveSelect.value);
 
-      WHITE_NOTES.forEach((w, idx) => {
+      WHITE_NOTES.forEach((w) => {
         const key = document.createElement("div");
         key.className = "white-key";
-        const oct = Number(octaveSelect.value);
         const fullNote = `${w.note}${oct}`;
         key.dataset.note = fullNote;
         key.innerHTML = `<span>${w.label}${oct}</span>`;
@@ -627,8 +642,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
           const currentOct = Number(octaveSelect.value);
           const noteId = `${w.note}${currentOct}`;
           key.dataset.note = noteId;
-          const midi = noteToMidi(w.note, currentOct);
-          playTone(midi, 0.45, 0, currentChannel);
+          playTone(noteToMidi(w.note, currentOct), 0.45, 0, currentChannel);
           highlightKey(noteId, 260);
           appendToEditor(`${noteId} `);
         });
@@ -639,10 +653,9 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       BLACK_NOTES.forEach((b) => {
         const key = document.createElement("div");
         key.className = "black-key";
-        const oct = Number(octaveSelect.value);
         const fullNote = `${b.note}${oct}`;
         key.dataset.note = fullNote;
-        key.style.left = `${(b.afterWhiteIndex + 1) * whiteWidth - 17}px`;
+        key.style.left = `${(b.afterWhiteIndex + 1) * whiteWidth - 16}px`;
         key.innerHTML = `<span>${b.label}</span>`;
 
         key.addEventListener("mousedown", (e) => {
@@ -650,8 +663,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
           const currentOct = Number(octaveSelect.value);
           const noteId = `${b.note}${currentOct}`;
           key.dataset.note = noteId;
-          const midi = noteToMidi(b.note, currentOct);
-          playTone(midi, 0.45, 0, currentChannel);
+          playTone(noteToMidi(b.note, currentOct), 0.45, 0, currentChannel);
           highlightKey(noteId, 260);
           appendToEditor(`${noteId} `);
         });
@@ -661,7 +673,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
     }
 
     function parseScript(text) {
-      let tempo = 120;
+      let tempo = 110;
       let activeCh = 1;
       const channels = {};
 
@@ -682,7 +694,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
       const lines = text.split(/\r?\n/);
       for (let i = 0; i < lines.length; i++) {
-        let line = lines[i].trim();
+        const line = lines[i].trim();
         if (!line || line.startsWith("#") || line.startsWith("###")) continue;
 
         const tempoMatch = line.match(/^tempo\s+(\d+)$/i);
@@ -838,8 +850,15 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
       ].join("\n");
     }
 
-    function toVexKey(pitch, octave) {
-      return `${pitch.toLowerCase()}/${octave}`;
+    // VexFlow 4 coloca C4 en la línea inferior en treble y C3 en la segunda línea en bass.
+    // Ajustamos la octava visual en bass para que notas graves como C2/G2/F2 no se caigan del pentagrama.
+    function toVexKey(pitch, octave, clefType) {
+      const cleanPitch = pitch.toLowerCase();
+      let displayOct = octave;
+      if (clefType === "bass" && octave <= 2) {
+        displayOct = octave + 1;
+      }
+      return `${cleanPitch}/${displayOct}`;
     }
 
     function renderScore({ channels }) {
@@ -854,8 +873,8 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
       const chKeys = Object.keys(channels).map(Number).sort((a, b) => a - b);
       const maxSteps = Math.max(4, ...chKeys.map((k) => channels[k].time || 4));
-      const width = Math.max(640, Math.min(1120, maxSteps * 46 + 110));
-      const height = chKeys.length >= 2 ? 250 : 155;
+      const width = Math.max(680, Math.min(1260, maxSteps * 42 + 120));
+      const height = chKeys.length >= 2 ? 255 : 150;
 
       const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
       renderer.resize(width, height);
@@ -871,9 +890,11 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
       visibleChannels.forEach((chNum, idx) => {
         const ch = channels[chNum];
-        const yPos = idx === 0 ? 35 : 140;
-        const stave = new VF.Stave(24, yPos, width - 56);
-        stave.addClef(ch.clef === "fa" ? "bass" : "treble");
+        const vfClef = ch.clef === "fa" ? "bass" : "treble";
+        const yPos = idx === 0 ? 36 : 142;
+
+        const stave = new VF.Stave(22, yPos, width - 48);
+        stave.addClef(vfClef);
         if (idx === 0) {
           stave.addTimeSignature("4/4");
         }
@@ -888,22 +909,22 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
             const gap = ev.start - cursor;
             for (let g = 0; g < gap; g++) {
               notes.push(new VF.StaveNote({
-                clef: ch.clef === "fa" ? "bass" : "treble",
-                keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+                clef: vfClef,
+                keys: [vfClef === "bass" ? "d/3" : "b/4"],
                 duration: "qr"
               }));
             }
           }
           if (ev.type === "rest") {
             notes.push(new VF.StaveNote({
-              clef: ch.clef === "fa" ? "bass" : "treble",
-              keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+              clef: vfClef,
+              keys: [vfClef === "bass" ? "d/3" : "b/4"],
               duration: "qr"
             }));
           } else {
             const vfNote = new VF.StaveNote({
-              clef: ch.clef === "fa" ? "bass" : "treble",
-              keys: [toVexKey(ev.pitch, ev.octave)],
+              clef: vfClef,
+              keys: [toVexKey(ev.pitch, ev.octave, vfClef)],
               duration: "q"
             });
             if (ev.pitch.includes("#")) {
@@ -918,22 +939,17 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
 
         if (notes.length === 0) {
           notes.push(new VF.StaveNote({
-            clef: ch.clef === "fa" ? "bass" : "treble",
-            keys: [ch.clef === "fa" ? "d/3" : "b/4"],
+            clef: vfClef,
+            keys: [vfClef === "bass" ? "d/3" : "b/4"],
             duration: "qr"
           }));
         }
 
         const voice = new VF.Voice({ num_beats: Math.max(4, notes.length), beat_value: 4 }).setStrict(false);
         voice.addTickables(notes);
-        new VF.Formatter().joinVoices([voice]).format([voice], width - 120);
+        new VF.Formatter().joinVoices([voice]).format([voice], width - 115);
         voice.draw(context, stave);
       });
-    }
-
-    function stopPlayback() {
-      playbackTimers.forEach((id) => clearTimeout(id));
-      playbackTimers = [];
     }
 
     function playComposition(parsed) {
@@ -950,7 +966,7 @@ C2 silencio G2 silencio C2 silencio G2 silencio F2 silencio G2 silencio C2 silen
           if (ev.type !== "note") return;
           totalEvents += 1;
           const delayMs = ev.start * beatSec * 1000;
-          const durSec = Math.max(0.25, ev.dur * beatSec * 0.9);
+          const durSec = Math.max(0.28, ev.dur * beatSec * 0.92);
 
           const timerId = setTimeout(() => {
             playTone(ev.midi, durSec, 0, chNum);
